@@ -1,0 +1,85 @@
+\chapter{Introduction}
+\label{chap:intro}
+
+\begingroup
+\setlength{\epigraphwidth}{0.6\textwidth}
+\setlength{\epigraphrule}{0pt}
+\epigraph{``Some quote?\ldots''}{A\\
+\emph{...}}
+\endgroup
+Software is an integral part of modern society, supporting everything from communication to healthcare, financial services and transportation.
+As software expands and takes on additional responsibilities, the systems implementing it grow in scale and complexity. %\todo{behaviour depends on additional code, libraries, ...}
+
+As program behavior becomes increasingly complex, establishing whether programs are \emph{safe} becomes challenging.
+Answering questions such as \emph{``Is this program vulnerable?''} or \emph{``Can this program crash?''} requires understanding the conditions under which failure can occur.
+These conditions may require non-trivial interactions between components that are difficult to identify, and for large systems manually reasoning about every possible execution is generally infeasible.
+Yet, our dependence on these systems makes reliable answers to such questions essential.
+
+\todo{Program Analysis provides a framework for principled reasoning about behaviour of software. We need reliable answers -- answers we can trust, and we need to trust that we can get answers}
+
+\subsubsection{Outline}
+\textbf{Purpose}: Identify the topic, prepare audience for development of thesis. \textbf{Audience}: Thesis reviewers: Experts in program languages, may not be experts in my exact static analysis field.
+
+\textbf{The story/Big picture}: Understanding software is complicated, because programs behave strangely. Ensuring that our programs are \emph{safe} (both in terms of no vulnerabilities, and also in terms of no errors/crashes) is a challenging task.
+For \emph{real-world} programs, this requires \emph{automated, principled reasoning}. Program analysis achieves this.
+
+
+
+\todo{
+Purpose: Introduce the field of static analysis.
+Audience: Non-experts, but familiarity with program analysis?
+The story: Software is complicated. Safety (under whatever definitions that is) requires reasoning. 
+Program analysis gives us this. The main aim here is to introduce the field, and introduce the gaps -- this sets us up for showing our contributions.
+The introduction also gives a full overview.
+}
+
+
+
+
+\todo{Generic static program analysis analysis introduction.}
+\begin{itemize}
+    \item What is program analysis and why is it required? What type of program analysis are we dealing with, and more importantly, what are we \emph{not} dealing with?
+    \item What are the problems that this thesis concerns itself with?
+    \begin{itemize}
+        \item At a high-level: to make real-world static analysis more robust
+        \item More specifically: uses in vulnerability detection and program correctness
+        \item Specify this: Meet the expectations of the reader; we're not doing JavaScript in the browser etc...
+    \end{itemize}
+    \item What is the motivation behind the work? What are the unsolved issues?
+    \begin{itemize}
+        \item This can transition us into the research challenges that this thesis covers
+    \end{itemize}
+\end{itemize}
+
+
+
+\section{Research Challenges}
+\todo{Audience and Purpose: To convince that the problems we are addressing are real. Provide an overview of those challenges}
+
+\section{Contributions}
+\todo{Audience and Purpose: To persuade and convey to the reviewers that we have made good work}
+
+\section{Outline}
+\todo{Outline the remainder of the thesis.}
+
+\section{\todo{Thoughts on thesis structure}}
+\todo{Thoughts:}
+
+We need an overview that relates our work to the state-of-the-art -- specifying what that is, and why it is insufficient.
+
+The introduction should probably carry a "this is the common theme that ties the work together".
+
+We need a Chapter with a simple, yet more technical background; pointer analysis; JavaScript; Null Pointer Exceptions; Java, ...
+
+Chapters that introduce the background, limitations and current state-of-the-art for each of the RQs? For instance Dynamic Determinacy Analysis for dynamic property access;
+\begin{itemize}
+    \item This requires some JS background
+    \item Knowledge of why these things are importantly
+    \item The technical limitations of current SotA: Doesn't scale, unsoundly misses edges, ...
+\end{itemize}
+
+Sections: \emph{Reliability} (Approx, FP-Verify) and \emph{Scalability} (Demand).
+Reliability = gaining higher confidence in the correctness of our analysis. Improving soundness directly fixes this. 
+FP-Verify achieves this by proving LLM assumptions etc. Scalability = Demand; We can even phrase this as reliability as well in the title -- the analysis isn't very reliable if it fails for large programs.
+
+
