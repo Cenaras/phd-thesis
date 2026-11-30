@@ -76,10 +76,47 @@ Chapters that introduce the background, limitations and current state-of-the-art
     \item This requires some JS background
     \item Knowledge of why these things are importantly
     \item The technical limitations of current SotA: Doesn't scale, unsoundly misses edges, ...
+    \item Program Analysis: Type-based, abstract interpretation (pointer analysis) \& demand-driven analysis -- for each of these sections present:
+    \begin{itemize}
+        \item the background material
+        \item the current state-of-the-art
+        \item gaps in the state-of-the-art / open challenges / what knowledge we have produced with our work. Also questions that remain unsolved can be mentioned here; and we can refer back (future work...)
+    \end{itemize} 
 \end{itemize}
 
 Sections: \emph{Reliability} (Approx, FP-Verify) and \emph{Scalability} (Demand).
 Reliability = gaining higher confidence in the correctness of our analysis. Improving soundness directly fixes this. 
 FP-Verify achieves this by proving LLM assumptions etc. Scalability = Demand; We can even phrase this as reliability as well in the title -- the analysis isn't very reliable if it fails for large programs.
 
+
+\section{Concrete proposal of structure}
+\textbf{Introduction}
+\begin{itemize}
+    \item problem, challenges, thesis statement, contributions, ...
+\end{itemize}
+
+\textbf{Program Analysis}
+\begin{itemize}
+    \item 1: Approximation (limit scope; e.g. disallow symbolic execution) -- we should clarify what we \emph{are} and \emph{are not} looking at (and why) -- no symbolic execution, no fuzzing, no ...
+    \item 2: Static, Dynamic, Hybrid
+    \item 3: Soundness, precision, scalability, (approx, fp-verify, demand)
+\end{itemize}
+
+\textbf{Pointer Analysis}
+\begin{itemize}
+    \item 1: background -- andersen, wave propagation, ...
+    \item 2: soundness (approx): problem, existing work, contribution/limitation, relate...
+    \item 3: scalability (demand): similar...
+\end{itemize}
+
+\textbf{Type-based/null-safe analysis}
+\begin{itemize}
+    \item 1: background -- pluggable types
+    \item 2: false positive detection (fp-verify)
+\end{itemize}
+
+\textbf{Conclusion}
+\begin{itemize}
+    \item thesis statement revised, ...
+\end{itemize}
 

@@ -1,4 +1,30 @@
 \chapter{Program Analysis}
+\label{chap:analysis}
+Program analysis is the task of automated examination and reasoning about program behavior. 
+Such techniques are vital to answer questions such as ``\emph{what functions may this particular call invoke?}'', ``\emph{which objects may a variable point to?}'' or ``\emph{is the dereference of a particular variable safe?}''.
+Answers to such questions underpin detection of vulnerabilities and bugs, verification of program correctness, and provides a general perception of relations and properties within the program.
+Because the reasoning is automated, it applies to programs far too large for a developer to reason about by hand.
+However, as stated by Rice's Theorem~\cite{rice1953classes}, answering any non-trivial property for an arbitrary program is undecidable.
+
+Consequently, program analysis must \emph{approximate} the behavior of programs.
+Approximation of program behavior is best classified as either \emph{over-approximation}, where the analysis considers behavior that is infeasible, or \emph{under-approximation}, where the analysis misses actual behavior.
+
+% Broadly speaking there are two ways of doing this: 1) statically, by over-approximating all behaiors
+% Dynamically, by considering runtime traces. One over-approximates, another under-approximates.
+% The two complement each other. Citations. We primarily focus on static analysis, but utilize/integrate dynamic analysis into this as well.
+
+% When mapping to static/dynamic analysis, say _typically_: The approx paper is exactly this gap! Maybe it is worth hinting at here, even saying _typically_, however in practice under-approximations occur as well for scalability reasons. (We treat this as a central RQ...)
+
+
+
+
+
+
+\vspace{5cm}
+What is it? Automated reasoning about programs.
+Why is it useful? To aid developers, show correctness (lack-of correctness).
+How is it done? Statically, dynamically, abstract interpretation, type-based, ...
+\subsection{Notes}
 Overall on pointer analysis/type-based analysis. 
 "We consider two classes of program analysis in this thesis; abstract interpretation and type-based analysis"...
 Section for JS and Java? Something about demand driven analysis as well?
@@ -8,3 +34,11 @@ Static and dynamic analysis: Useful to mention; relate to previous techniques as
 Mention that there generally speaking are two branches; provide citations of where they originate from
 
 We need some related work section somewhere -- own chapter, or fit it into these descriptions?
+
+
+
+\textbf{Idea:} Overall introduce program analysis at a high-level. Don't get too fancy. Then sub-chapters make things more specific:
+One sub-chapter on pointer analysis -- this is grounds for paper 1 and 2. Another sub-chapter on type-based analysis (paper 3.)
+
+In each of these, we make sub-sections that outline the problem more specifically. Pointer analysis: What challenges does it present? What does the current state-of-the-art achieve?
+What are the current research gaps? How do we fill these? Thereby each section contains the related work, the contributions, and allows for a shared discussion on how this solution fits into this larger picture, and what is still left etc...
