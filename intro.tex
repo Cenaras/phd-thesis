@@ -1,21 +1,37 @@
 \chapter{Introduction}
 \label{chap:intro}
 
-\begingroup
-\setlength{\epigraphwidth}{0.6\textwidth}
-\setlength{\epigraphrule}{0pt}
-\epigraph{``Some quote?\ldots''}{A\\
-\emph{...}}
-\endgroup
+% \begingroup
+% \setlength{\epigraphwidth}{0.6\textwidth}
+% \setlength{\epigraphrule}{0pt}
+% \epigraph{``Some quote?\ldots''}{A\\
+% \emph{...}}
+% \endgroup
 Software is an integral part of modern society, supporting everything from communication to healthcare, financial services and transportation.
-As software expands and takes on additional responsibilities, the systems implementing it grow in scale and complexity. %\todo{behaviour depends on additional code, libraries, ...}
+Implementing such systems correctly is both challenging and time-consuming.
+Developers test programs to catch unwanted (buggy) behavior, review them for maintainability and examine them to detect potential security vulnerabilities.
+These challenges are particularly pronounced in real-world systems, where codebases are large and consist largely of \emph{dependencies}; that is, externally developed reusable software components, such as libraries or frameworks.
 
-As program behavior becomes increasingly complex, establishing whether programs are \emph{safe} becomes challenging.
-Answering questions such as \emph{``Is this program vulnerable?''} or \emph{``Can this program crash?''} requires understanding the conditions under which failure can occur.
-These conditions may require non-trivial interactions between components that are difficult to identify, and for large systems manually reasoning about every possible execution is generally infeasible.
-Yet, our dependence on these systems makes reliable answers to such questions essential.
+Developers must ensure that such large scale systems are \emph{safe}. We use the term safe broadly, as what makes a program safe depends on the context in which the software is assessed, however typical questions are \emph{``is this program vulnerable?"} or \emph{``may this program crash for certain executions?"}.
+Answering such questions solely through manual investigation is hardly realistic: Accurately doing so requires understanding the conditions under which failure can occur, and real-world systems may consist of hundredths of thousands lines of code with non-trivial interactions between each other.
+Yet our dependence on these systems makes reliable answers to such questions essential.
 
-\todo{Program Analysis provides a framework for principled reasoning about behaviour of software. We need reliable answers -- answers we can trust, and we need to trust that we can get answers}
+
+
+
+
+
+
+% With each development iteration, new code or dependencies may be introduced and developers must ensure that these changes are \emph{safe}. 
+% We use the term \emph{safe} broadly, as what constitutes a program safe depends on the context in which the software is assessed.
+
+\vspace{2cm}
+
+
+% As software expands and takes on additional responsibilities, the systems implementing it grow in scale and complexity. %\todo{behaviour depends on additional code, libraries, ...}
+
+\todo{Program Analysis provides a framework for principled reasoning about behavior of software. We need reliable answers -- answers we can trust, and we need to trust that we can get answers}
+\todo{Should we drop the "Program Analysis" Chapter and include that in the Introduction instead?}
 
 \subsubsection{Outline}
 \textbf{Purpose}: Identify the topic, prepare audience for development of thesis. \textbf{Audience}: Thesis reviewers: Experts in program languages, may not be experts in my exact static analysis field.
