@@ -19,3 +19,157 @@
   year={1953},
   publisher={American Mathematical Society}
 }
+@inproceedings{10.1145/3475716.3475769,
+author = {Imtiaz, Nasif and Thorn, Seaver and Williams, Laurie},
+title = {A comparative study of vulnerability reporting by software composition analysis tools},
+year = {2021},
+isbn = {9781450386654},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3475716.3475769},
+doi = {10.1145/3475716.3475769},
+abstract = {Background: Modern software uses many third-party libraries and frameworks as dependencies. Known vulnerabilities in these dependencies are a potential security risk. Software composition analysis (SCA) tools, therefore, are being increasingly adopted by practitioners to keep track of vulnerable dependencies. Aim: The goal of this study is to understand the difference in vulnerability reporting by various SCA tools. Understanding if and how existing SCA tools differ in their analysis may help security practitioners to choose the right tooling and identify future research needs. Method: We present an in-depth case study by comparing the analysis reports of 9 industry-leading SCA tools on a large web application, OpenMRS, composed of Maven (Java) and npm (JavaScript) projects. Results: We find that the tools vary in their vulnerability reporting. The count of reported vulnerable dependencies ranges from 17 to 332 for Maven and from 32 to 239 for npm projects across the studied tools. Similarly, the count of unique known vulnerabilities reported by the tools ranges from 36 to 313 for Maven and from 45 to 234 for npm projects. Our manual analysis of the tools' results suggest that accuracy of the vulnerability database is a key differentiator for SCA tools. Conclusion: We recommend that practitioners should not rely on any single tool at the present, as that can result in missing known vulnerabilities. We point out two research directions in the SCA space: i) establishing frameworks and metrics to identify false positives for dependency vulnerabilities; and ii) building automation technologies for continuous monitoring of vulnerability data from open source package ecosystems.},
+booktitle = {Proceedings of the 15th ACM / IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM)},
+articleno = {5},
+numpages = {11},
+keywords = {case study, dependency, security tools, software composition analysis, supply chain security, vulnerability},
+location = {Bari, Italy},
+series = {ESEM '21}
+}
+@inproceedings{DBLP:conf/icsm/PontaPS18,
+  author       = {Serena Elisa Ponta and
+                  Henrik Plate and
+                  Antonino Sabetta},
+  title        = {Beyond Metadata: Code-Centric and Usage-Based Analysis of Known Vulnerabilities
+                  in Open-Source Software},
+  booktitle    = {2018 {IEEE} International Conference on Software Maintenance and Evolution,
+                  {ICSME} 2018, Madrid, Spain, September 23-29, 2018},
+  pages        = {449--460},
+  publisher    = {{IEEE} Computer Society},
+  year         = {2018},
+  url          = {https://doi.org/10.1109/ICSME.2018.00054},
+  doi          = {10.1109/ICSME.2018.00054},
+  timestamp    = {Fri, 24 Mar 2023 00:04:11 +0100},
+  biburl       = {https://dblp.org/rec/conf/icsm/PontaPS18.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+@inproceedings{DBLP:conf/issta/NielsenTM21,
+  author       = {Benjamin Barslev Nielsen and
+                  Martin Toldam Torp and
+                  Anders M{\o}ller},
+  editor       = {Cristian Cadar and
+                  Xiangyu Zhang},
+  title        = {Modular call graph construction for security scanning of Node.js applications},
+  booktitle    = {{ISSTA} '21: 30th {ACM} {SIGSOFT} International Symposium on Software
+                  Testing and Analysis, Virtual Event, Denmark, July 11-17, 2021},
+  pages        = {29--41},
+  publisher    = {{ACM}},
+  year         = {2021},
+  url          = {https://doi.org/10.1145/3460319.3464836},
+  doi          = {10.1145/3460319.3464836},
+  timestamp    = {Sun, 19 Jan 2025 13:25:56 +0100},
+  biburl       = {https://dblp.org/rec/conf/issta/NielsenTM21.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+@article{DBLP:journals/pacmpl/FengLFZLZWL26,
+  author       = {Wenbu Feng and
+                  Xiaohong Li and
+                  Ruitao Feng and
+                  Yao Zhang and
+                  Yuekang Li and
+                  Zhiping Zhou and
+                  Yunqian Wang and
+                  Yuqing Li},
+  title        = {Determining the Unreachable: Constraint-Guided Reachability Analysis
+                  for Dependency Vulnerabilities},
+  journal      = {Proc. {ACM} Program. Lang.},
+  volume       = {10},
+  number       = {{OOPSLA1}},
+  pages        = {1514--1541},
+  year         = {2026},
+  url          = {https://doi.org/10.1145/3798255},
+  doi          = {10.1145/3798255},
+  timestamp    = {Sat, 03 Oct 2026 11:50:35 +0200},
+  biburl       = {https://dblp.org/rec/journals/pacmpl/FengLFZLZWL26.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+@book{nielson1999principles,
+  title     = {Principles of Program Analysis},
+  author    = {Nielson, Flemming and Nielson, Hanne Riis and Hankin, Chris},
+  year      = {1999},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  isbn      = {978-3-540-65410-0}
+}
+@inproceedings{Ernst2003:WODA,
+   author = {Michael D. Ernst},
+   title = {Static and dynamic analysis: Synergy and duality},
+   booktitle = {WODA 2003: Workshop on Dynamic Analysis},
+   pages = {24--27},
+   address = {Portland, OR, USA},
+   month = may,
+   year = {2003}
+}
+@inproceedings{10.1109/SP.2010.26,
+author = {Schwartz, Edward J. and Avgerinos, Thanassis and Brumley, David},
+title = {All You Ever Wanted to Know about Dynamic Taint Analysis and Forward Symbolic Execution (but Might Have Been Afraid to Ask)},
+year = {2010},
+isbn = {9780769540351},
+publisher = {IEEE Computer Society},
+address = {USA},
+url = {https://doi.org/10.1109/SP.2010.26},
+doi = {10.1109/SP.2010.26},
+abstract = {Dynamic taint analysis and forward symbolic execution are quickly becoming staple techniques in security analyses. Example applications of dynamic taint analysis and forward symbolic execution include malware analysis, input filter generation, test case generation, and vulnerability discovery. Despite the widespread usage of these two techniques, there has been little effort to formally define the algorithms and summarize the critical issues that arise when these techniques are used in typical security contexts. The contributions of this paper are two-fold. First, we precisely describe the algorithms for dynamic taint analysis and forward symbolic execution as extensions to the run-time semantics of a general language. Second, we highlight important implementation choices, common pitfalls, and considerations when using these techniques in a security context.},
+booktitle = {Proceedings of the 2010 IEEE Symposium on Security and Privacy},
+pages = {317–331},
+numpages = {15},
+keywords = {taint analysis, symbolic execution, dynamic analysis},
+series = {SP '10}
+}
+@article{DBLP:journals/cacm/MillerFS90,
+  author       = {Barton P. Miller and
+                  Lars Fredriksen and
+                  Bryan So},
+  title        = {An Empirical Study of the Reliability of {UNIX} Utilities},
+  journal      = {Commun. {ACM}},
+  volume       = {33},
+  number       = {12},
+  pages        = {32--44},
+  year         = {1990},
+  url          = {https://doi.org/10.1145/96267.96279},
+  doi          = {10.1145/96267.96279},
+  timestamp    = {Wed, 14 Nov 2018 10:22:34 +0100},
+  biburl       = {https://dblp.org/rec/journals/cacm/MillerFS90.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+@article{DBLP:journals/tse/ManesHHCESW21,
+  author       = {Valentin J. M. Man{\`{e}}s and
+                  HyungSeok Han and
+                  Choongwoo Han and
+                  Sang Kil Cha and
+                  Manuel Egele and
+                  Edward J. Schwartz and
+                  Maverick Woo},
+  title        = {The Art, Science, and Engineering of Fuzzing: {A} Survey},
+  journal      = {{IEEE} Trans. Software Eng.},
+  volume       = {47},
+  number       = {11},
+  pages        = {2312--2331},
+  year         = {2021},
+  url          = {https://doi.org/10.1109/TSE.2019.2946563},
+  doi          = {10.1109/TSE.2019.2946563},
+  timestamp    = {Wed, 15 Dec 2021 10:32:18 +0100},
+  biburl       = {https://dblp.org/rec/journals/tse/ManesHHCESW21.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+@techreport{dijkstra1970notes,
+  author      = {Dijkstra, Edsger W.},
+  title       = {Notes on Structured Programming},
+  institution = {Technological University Eindhoven},
+  department  = {Department of Mathematics},
+  year        = {1970},
+  month       = {April},
+  number      = {T.H.-Report 70-WSK-03},
+  note        = {EWD249, Second Edition},
+  url         = {https://www.cs.utexas.edu/~EWD/ewd02xx/EWD249.PDF}
+}

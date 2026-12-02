@@ -12,9 +12,59 @@ Implementing such systems correctly is both challenging and time-consuming.
 Developers test programs to catch unwanted (buggy) behavior, review them for maintainability and examine them to detect potential security vulnerabilities.
 These challenges are particularly pronounced in real-world systems, where codebases are large and consist largely of \emph{dependencies}; that is, externally developed reusable software components, such as libraries or frameworks.
 
-Developers must ensure that such large scale systems are \emph{safe}. We use the term safe broadly, as what makes a program safe depends on the context in which the software is assessed, however typical questions are \emph{``is this program vulnerable?"} or \emph{``may this program crash for certain executions?"}.
-Answering such questions solely through manual investigation is hardly realistic: Accurately doing so requires understanding the conditions under which failure can occur, and real-world systems may consist of hundredths of thousands lines of code with non-trivial interactions between each other.
+Developers must ensure that such large scale systems are \emph{safe}. 
+What makes a program safe depends on the context in which it is used. In this thesis, we consider two common notions of safety:
+The first concerns security: \emph{``may this application reach a known vulnerability?''}. The second concerns robustness: \emph{``can this program crash by dereferencing null?''}
+Answering either questions solely through manual investigation is hardly realistic: Accurately doing so requires understanding the conditions under which failure can occur, and real-world systems may consist of hundreds of thousands lines of code with non-trivial interactions.
 Yet our dependence on these systems makes reliable answers to such questions essential.
+
+\emph{Program analysis} answers such questions by reasoning automatically about the behavior of programs.
+The concrete reasoning employed by the analysis depends on what type of behavior one is interested in: for instance, rather than answering \emph{``is this program safe?''} directly, an analysis typically answers more fundamental questions, such as \emph{``which functions may this call invoke?''}, \emph{``what objects may this variable point to?''}, or \emph{``may this variable be null when it is dereferenced?''}.
+Answers to such questions underpin tools that detect vulnerabilities and bugs or verify correctness.
+For instance, \emph{software composition analysis} (SCA) tools warn developers about known vulnerabilities in their dependencies~\cite{10.1145/3475716.3475769,DBLP:conf/icsm/PontaPS18,DBLP:conf/issta/NielsenTM21,DBLP:journals/pacmpl/FengLFZLZWL26}, but a vulnerability is a threat only if the application may reach the vulnerable code in the dependency, and answering this requires knowing which functions each call site may invoke.
+Because the reasoning is automated, it applies to programs far too large for a developer to reason about by hand.
+
+Program analysis techniques differ in how they reason about program behavior~\cite{nielson1999principles,Ernst2003:WODA}.
+Broadly speaking, we classify analysis techniques as either \emph{static}, \emph{dynamic} or \emph{hybrid}~\cite{Ernst2003:WODA}.
+Dynamic techniques observe concrete program behaviors through real program executions. Techniques include traditional software testing, but also more complex analysis techniques such as fuzzing~\cite{DBLP:journals/cacm/MillerFS90,DBLP:journals/tse/ManesHHCESW21} and dynamic taint analysis~\cite{10.1109/SP.2010.26}.
+These analyses are precise, as every observed behavior is real, and its cost depends on the executions it observes, rather than the size of the program.
+However, they are limited by only observing the executions they run; typically a small subset of \emph{all} possible program behaviors. 
+A dynamic analysis may show that a vulnerability is reachable, or that dereference causes a crash, but \emph{never} that a vulnerability is unreachable, or that a dereference is always safe~\cite{dijkstra1970notes}.
+
+Opposite of dynamic analysis lies  \emph{static analysis} \todo{that reasons about all behaviiors...}
+
+
+% The two notions of safety call for different kinds of analysis. \todo{analysis ranges from X to Y. Some high-level citations.}.
+
+% \todo{Two notions of safetly call for different types of analysis. These are not the only ones, but well-suited for these challenges.} 
+
+% \todo{...}
+% Unfortunately, Rice's theorem~\cite{rice1953classes} states that deciding any non-trivial property of a program is undecidable.
+\begin{comment}
+OUTLINE:
+Scope: 
+ - This thesis considers two families; pointer/cg and type-based analysis. 
+ - What is out of scope/other techniques (fuzzing, testing, ...) -- these may still be relevant in answering these questions we have presented (citations).
+ - These types of analyses reason about _all_ executions; so they must approximate (Rice)
+
+Approximation:
+ - Under/over
+ - Examples of issues; relate to scalability also (too much over approx = analysis doesn't terminate)
+    
+
+Trust:
+ - We need answers we can trust: overapprox = useless information. Underapprox = not trustworthy. Termination is needed to trust _the analysis itself_
+\end{comment}
+% OUTLINE
+% 
+%
+%
+%
+%
+%
+%
+%
+
 
 
 
