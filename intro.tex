@@ -26,13 +26,32 @@ Because the reasoning is automated, it applies to programs far too large for a d
 
 Program analysis techniques differ in how they reason about program behavior~\cite{nielson1999principles,Ernst2003:WODA}.
 Broadly speaking, we classify analysis techniques as either \emph{static}, \emph{dynamic} or \emph{hybrid}~\cite{Ernst2003:WODA}.
-Dynamic techniques observe concrete program behaviors through real program executions. Techniques include traditional software testing, but also more complex analysis techniques such as fuzzing~\cite{DBLP:journals/cacm/MillerFS90,DBLP:journals/tse/ManesHHCESW21} and dynamic taint analysis~\cite{10.1109/SP.2010.26}.
-These analyses are precise, as every observed behavior is real, and its cost depends on the executions it observes, rather than the size of the program.
+Dynamic techniques observe concrete program behaviors through real program executions. 
+Techniques range from traditional software testing, through fuzzing, which generates program inputs automatically~\cite{DBLP:journals/cacm/MillerFS90,DBLP:journals/tse/ManesHHCESW21}, recently also using large language models~\cite{DBLP:conf/icse/XiaPTP024}, to analyses that instrument the program to monitor its execution~\cite{luk2005pin,DBLP:conf/cc/SunBHB18,DBLP:conf/sigsoft/SenKBG13}, such as dynamic taint analysis~\cite{10.1109/SP.2010.26}.
+These analyses are precise, as every observed behavior is real, and their cost depends on the executions they observe, rather than the size of the program.
 However, they are limited by only observing the executions they run; typically a small subset of \emph{all} possible program behaviors. 
-A dynamic analysis may show that a vulnerability is reachable, or that dereference causes a crash, but \emph{never} that a vulnerability is unreachable, or that a dereference is always safe~\cite{dijkstra1970notes}.
+A dynamic analysis may show that a vulnerability is reachable, or that a dereference causes a crash, but never that a vulnerability is unreachable, or that a dereference is always safe~\cite{dijkstra1970notes}.
 
-Opposite of dynamic analysis lies  \emph{static analysis} \todo{that reasons about all behaviiors...}
+Opposite of dynamic analysis lies  \emph{static analysis} that reasons about program behavior without executing it~\cite{spa}.
+Instead, a static analysis examines the program code and builds a model of its possible behaviors. The sophistication of this model varies widely and presents a trade-off in the design space.
+The simplest tools inspect the syntax of individual statements only, for instance to flag code that matches known bug patterns~\cite{DBLP:journals/sigplan/HovemeyerP04,DBLP:journals/pacmpl/DuraRS21}. Such tools are fast, because they do not track how values flow throughout the program, but are consequently limited to properties that can be inferred from the program's syntax alone.
+At the other extreme lies symbolic execution~\cite{DBLP:journals/cacm/King76,DBLP:journals/cacm/CadarS13}, a technique that reasons precisely about individual execution paths in the program. This often fails to scale for large programs as the number of paths grows exponentially with program size.
 
+The main focus of this thesis is static analyses that aims to reason about all behaviors of a program yet scale to entire applications. Such techniques have had great success in practice, from finding bugs~\cite{BanerjeeCS2019,PapiACPE2008,DietlDEMS2011,CalcagnoDDGHLOPPR2015,DBLP:conf/esop/CousotCFMMMR05} to detecting vulnerabilities~\cite{DBLP:conf/sp/YamaguchiGAR14,AvgustinovMJS16,capa2026,10.1145/2594291.2594299} in large codebases.
+However, as established by Turing~\cite{TuringUndeciable} and Rice~\cite{rice1953classes}, deciding any non-trivial property of the behavior of programs is undecidable.
+Program analyses must therefore \emph{approximate} possible behaviors~\cite{DBLP:conf/popl/CousotC77,spa,DBLP:journals/acta/KamU77}. An analysis may approximate in two directions: \emph{over-approximation} and \emph{under-approximation}.
+An analysis that over-approximates may include behavior that can never occur in any real execution; for instance because it disregards control-flow information.
+Conversely, an under-approximating analysis omits behaviors that can occur: dynamic analyses are one such instance.
+
+
+
+
+, which forces a trade-off between \emph{soundness} (not missing behavior that can occur), \emph{precision} (not reporting behavior that cannot occur) and \emph{scalability} (producing answers within reasonable time and memory).
+
+
+
+
+The effectiveness of an analysis depends on how this trade-off is \todo{chosen}: \todo{sacrifice soundness and we cant trust the result, sacrifice precision and we cant trust (in the other direction) etc...}
 
 % The two notions of safety call for different kinds of analysis. \todo{analysis ranges from X to Y. Some high-level citations.}.
 
