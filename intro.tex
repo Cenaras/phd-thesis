@@ -94,10 +94,9 @@ This raises the first research challenge of this thesis:
     How can a scalable static analysis recover the behavior it misses at dynamic language features, without sacrificing the precision and scalability that made it practical?
 \end{rcstatement}
 \researchchallenge{Answering Questions on Large Programs}{rc:demand}
-\todo{Discussion}
+\todo{We should discuss here that we keep precision and soundness; and then we can answer localized questions using demand-analysis. That motivates *why* we'd even consider the demand direction; we already have the exhaustive analysis, it works, but not for large programs. We make it demand-driven and now it manages to answer questions that it couldn't before. In the section later on we should discuss the bipolarity of the analysis: either exhaustive is fine, or it dies. That also motivates why you wouldn't just design it as demand-driven from the start, etc...}
 \begin{rcstatement}
-    Is is possible to systematically transform an exhaustive state-of-the-art JavaScript analysis into a demand-driven variant that answers targeted questions where the exhaustive analysis fails?
-    \todo{without sacrificing precision?}
+    Is is possible to systematically transform an exhaustive state-of-the-art JavaScript analysis into a demand-driven variant that answers targeted questions where the exhaustive analysis fails, without sacrificing its soundness or precision?
 \end{rcstatement}
 \researchchallenge{Identifying Spurious Warnings}{rc:fp-verify}
 \todo{Introduce Java here: Type-based analysis is scalable (modular), but it gives rise to false positives. It is what is used in these settings as it must remain light-weight to work in industry: We can provide citations for this + ask Manu for the motivation behind NullAway over something like full program analysis}
