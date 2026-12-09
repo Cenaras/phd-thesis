@@ -2,11 +2,12 @@
 \label{chap:intro}
 
 % \begingroup
-% \setlength{\epigraphwidth}{0.6\textwidth}
-% \setlength{\epigraphrule}{0pt}
-% \epigraph{``Some quote?\ldots''}{A\\
-% \emph{...}}
-% \endgroup
+%   \setlength{\epigraphwidth}{0.6\textwidth}
+%   \setlength{\epigraphrule}{0pt}
+%   \epigraph{``Essentially, all models are wrong, but some are useful.''}{George E.\,P. Box\\
+%   \emph{Empirical Model-Building and Response Surfaces}, 1987}
+%   \endgroup
+
 Software is an integral part of modern society, supporting everything from communication to healthcare, financial services and transportation.
 Implementing such systems correctly is both challenging and time-consuming.
 Developers test programs to catch unwanted (buggy) behavior, review them for maintainability and examine them for security vulnerabilities.
@@ -37,15 +38,17 @@ Instead, a static analysis examines the program code and builds a model of its p
 The simplest tools inspect the syntax of individual statements only, for instance to flag code that matches known bug patterns~\cite{DBLP:journals/sigplan/HovemeyerP04,DBLP:journals/pacmpl/DuraRS21}. Such tools are fast, because they do not track how values flow throughout the program, but are consequently limited to properties that can be inferred from the program's syntax alone.
 At the other extreme lies symbolic execution~\cite{DBLP:journals/cacm/King76,DBLP:journals/cacm/CadarS13}, a technique that reasons precisely about individual execution paths in the program. This often fails to scale for large programs as the number of paths grows exponentially with program size.
 
+\todo{few words on a hybrid analysis...}
+
 The main focus of this thesis is static analyses that aim to reason about all behaviors of a program yet scale to entire applications. Such techniques have had great success in practice, from finding bugs~\cite{BanerjeeCS2019,PapiACPE2008,DietlDEMS2011,CalcagnoDDGHLOPPR2015,DBLP:conf/esop/CousotCFMMMR05} to detecting vulnerabilities~\cite{DBLP:conf/sp/YamaguchiGAR14,AvgustinovMJS16,capa2026,10.1145/2594291.2594299} in large codebases.
-However, as established by Turing~\cite{TuringUndeciable} and Rice~\cite{rice1953classes}, deciding any non-trivial property of the behavior of programs is undecidable.
+However, as established by Rice~\cite{rice1953classes}, deciding any non-trivial property of the behavior of programs is undecidable.
 Program analyses must therefore \emph{approximate} possible program behaviors~\cite{DBLP:conf/popl/CousotC77,spa,DBLP:journals/acta/KamU77}. Such approximations may be done in two directions.
 An analysis \emph{over-approximates} when it reports behavior that can never occur in any real execution, for instance because it disregards the order in which statements execute.
 Conversely, an analysis \emph{under-approximates} when it omits behavior that can occur. Dynamic analyses are one example, but, as we discuss in \Sref{sec:challenges}, static analyses also under-approximate in practice.
 An analysis that never under-approximates is \emph{sound}: when it reports that a vulnerability is unreachable, or that a dereference is safe, the answer holds for every execution.
 An analysis that over-approximates little is \emph{precise}: few of the behaviors it reports are spurious. Because the underlying properties are undecidable, no analysis that always terminates can be both sound and fully precise.
 
-The extent of which the analysis approximates also affects its cost. Approximating less behavior in either direction typically requires the analysis to consider more states which costs time and memory.
+The extent of which the analysis approximates also affects its cost. \todo{Approximating less behavior} in either direction typically requires the analysis to consider more states which costs time and memory.
 This makes \emph{scalability}, the ability to produce answers within reasonable time and memory on large programs, a third property in the balance of analysis design.
 
 Giving up on any of the three properties undermines trust in the analysis in different ways. 
@@ -61,6 +64,47 @@ Striking a balance between these properties is the subject of this thesis, which
     \emph{How can program analysis balance soundness, precision and scalability, so that it gives answers we can trust on the programs we care about?}
 \end{quote}
 This question has no single answer. A good balance depends on what each property means for the given analysis, on how these properties interact, and on which questions the analysis is meant to answer.
+If our objective with an analysis is to disprove reachability to vulnerable functions or guarantee safety of dereferences, then soundness of the analysis is a crucial property.
+Yet such analyses tend to sacrifice some degree of soundness in practice to remain scalable. A sound analysis must account for every behavior that a program may exhibit, including behavior that arises as a consequence of dynamic features which are common in languages like Python~\cite{python} and JavaScript~\cite{ecma262,nodejs}.
+Modeling such features soundly in a static analysis requires the analysis to over-approximate so much that it becomes both imprecise and slow to a degree where the result is not useful~\cite{}.
+\todo{However, sacrificing too much soundness means the analysis becomes untrustworthy so this balance requires careful thought...}
+
+The relationship between precision and scalability is also non-trivial. \todo{...}
+
+\todo{...}
+\researchchallenge{Recovering Missed Behavior}{rc:approx}
+The dynamic language feature discussed above are particularly prominent in JavaScript, where an object's properties can be read and written to using names computed at runtime, as in \texttt{x[p] = y}.
+Such \emph{dynamic property accesses} are common in practice~\cite{DBLP:conf/pldi/RichardsLBV10}, and challenging for a static analysis to reason about.
+The possible values of \texttt{p} can rarely be determined statically, and a sound analysis must therefore treat the access as a read or write of \emph{any} property of \texttt{x}.
+Such over-approximation spreads spurious values throughout the program, and since each of them must be propagated, the analysis loses both precision and performance.
+Most practical analyses therefore unsoundly ignore dynamic property accesses~\cite{DBLP:conf/icse/FeldthausSSDT13,DBLP:conf/issta/NielsenTM21}, yet they are the main cause of missed call edges in such analyses~\cite{DBLP:conf/ecoop/ChakrabortyOSH22}.
+A single missed call edge on a path to a vulnerable function suffices for the analysis to wrongly report the vulnerability as unreachable, and for the developer to dismiss a real threat.
+The analysis is thus caught between two extremes: modeling dynamic property accesses soundly makes it unusable on large programs, while ignoring them makes its answers untrustworthy.
+
+This raises the first research challenge of this thesis:
+\begin{rcstatement}
+    How can a scalable static analysis recover the behavior it misses at dynamic language features, without sacrificing the precision and scalability that made it practical?
+\end{rcstatement}
+\researchchallenge{FooBar}{rc:demand}
+\todo{Discussion}
+\begin{rcstatement}
+    Is is possible to systematically transform an exhaustive state-of-the-art JavaScript analysis into a demand-driven variant that answers targeted questions where the exhaustive analysis fails?
+\end{rcstatement}
+\researchchallenge{FooBar}{rc:fp-verify}
+\todo{Discussion}
+\begin{rcstatement}
+    \todo{Identify false positive warnings with justifications that developers can trust.}
+\end{rcstatement}
+
+
+% While absolute soundness is an important property in theory, practical analyses tend to sacrifice some degree of soundness to remain scalable. 
+%A sound analysis must account for every behavior a program can exhibit, including behavior that arises from dynamic features such as reflection or dynamically computed properties \todo{-- a pattern not uncommon in dynamic languages like Python or JavaScript~\cite{}}.
+% Modeling such features soundly forces the analysis to over-approximate so much that it becomes both imprecise and slow~\cite{}, resulting in \todo{useless results (when produced)}.
+
+% \todo{Discussion: Soundness is often sacrificed to remain scalable for large programs, in particular to deal with dynamic features, since otherwise the analysis most over-approximate too much.
+% Precision intuitively harms the performance of the analysis, yet it is feasible to construct precision enhancing/preserving techniques that improve performance.
+% }
+
 \begin{comment}
     Soundness if often treated as an absolute property, but in practice it is relative to a set of assumptions/it is sacrificed.
     A sound analysis must account for all possible behaviors a program can exhibit; including reflection, native code, dynamic properties etc. Modelling such features soundly often costs so much precision that the analysis fails to scale.

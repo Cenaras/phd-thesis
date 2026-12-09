@@ -46,7 +46,16 @@
 % A simple alternative to e.g. the todonotes package.
 \newcommand{\todo}[1]{{\color[rgb]{.5,0,0}\textbf{$\blacktriangleright$#1$\blacktriangleleft$}}}
 
-\title{Balancing Soundness, Precision and Scalability in Program Analysis}
+% Research challenges: \ref{rc:...} prints "RC1", "RC2", ...
+\newcounter{rc}
+\renewcommand{\therc}{RC\arabic{rc}}
+\newcommand{\researchchallenge}[2]{% #1 = title, #2 = label
+  \refstepcounter{rc}\subsection*{\therc: #1}\label{#2}%
+  \addcontentsline{toc}{subsection}{\therc: #1}}
+% The one-sentence statement of each RC, in the same style as the overarching question
+\newenvironment{rcstatement}{\begin{quote}\itshape}{\end{quote}}
+
+\title{Balancing Soundness, Precision \\and Scalability in Program Analysis}
 \author{Mathias Rud Laursen}
 \date{\today}
 
