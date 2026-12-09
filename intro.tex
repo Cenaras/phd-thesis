@@ -67,11 +67,19 @@ This question has no single answer. A good balance depends on what each property
 If our objective with an analysis is to disprove reachability to vulnerable functions or guarantee safety of dereferences, then soundness of the analysis is a crucial property.
 Yet such analyses tend to sacrifice some degree of soundness in practice to remain scalable. A sound analysis must account for every behavior that a program may exhibit, including behavior that arises as a consequence of dynamic features which are common in languages like Python~\cite{python} and JavaScript~\cite{ecma262,nodejs}.
 Modeling such features soundly in a static analysis requires the analysis to over-approximate so much that it becomes both imprecise and slow to a degree where the result is not useful~\cite{}.
-\todo{However, sacrificing too much soundness means the analysis becomes untrustworthy so this balance requires careful thought...}
+Such analyses are sometimes called \emph{soundy}: they handle most language features soundly, but deliberately ignore a few that are hard to model~\cite{DBLP:journals/cacm/LivshitsSSLACGKMV15}.
+Each ignored feature is a source of missed behavior, however, and the more an analysis ignores, the less its answers can be trusted.
+Soundness is thus a matter of degree rather than an absolute property: the question is not whether a practical analysis misses behavior, but which behavior it misses, and whether that behavior matters for the question being asked.
 
-The relationship between precision and scalability is also non-trivial. \todo{...}
+The relationship between precision and scalability is also non-trivial. Intuitively, a more precise analysis must distinguish between more program states, and therefore costs more time and memory.
+Yet over-approximation has a cost on its own: every spurious fact must be processed by the analysis so an analysis that heavily over-approximates may spend much of its time reasoning about behavior that never occurs.
+A more precise analysis has fewer such facts to process, and may therefore complete sooner~\cite{DBLP:conf/popl/SmaragdakisBL11,DBLP:conf/pldi/KastrinisS13}
+Scalability can also be improved without sacrificing soundness or precision, either through more efficient solving algorithms~\cite{DBLP:conf/sas/HardekopfL07,DBLP:conf/pldi/HardekopfL07,DBLP:conf/cgo/PereiraB09}, or by restricting the analysis to the parts of the program that are relevant to the question being asked~\cite{DBLP:conf/cc/Reps94,DBLP:conf/pldi/HeintzeT01}.
+Similarly, precision can be regained after the analysis has run, by vetting its results with a separate, more precise technique only where needed, which leaves the scalability of the analysis itself unaffected~\cite{}.
 
-\todo{...}
+Soundness, precision and scalability are thus not necessarily opposing forces: how they balance depends on how and where the analysis spends its effort, and on which questions it must answer.
+These interactions give rise to three research challenges that we address in this thesis: how to recover the behavior that a scalable analysis misses (\ref{rc:approx}), how to answer questions on large programs without sacrificing precision (\ref{rc:demand}), and how to identify spurious warnings that a scalable analysis reports (\ref{rc:fp-verify}).
+
 \researchchallenge{Recovering Missed Behavior}{rc:approx}
 The dynamic language feature discussed above are particularly prominent in JavaScript, where an object's properties can be read and written to using names computed at runtime, as in \texttt{x[p] = y}.
 Such \emph{dynamic property accesses} are common in practice~\cite{DBLP:conf/pldi/RichardsLBV10}, and challenging for a static analysis to reason about.
@@ -85,13 +93,14 @@ This raises the first research challenge of this thesis:
 \begin{rcstatement}
     How can a scalable static analysis recover the behavior it misses at dynamic language features, without sacrificing the precision and scalability that made it practical?
 \end{rcstatement}
-\researchchallenge{FooBar}{rc:demand}
+\researchchallenge{Answering Questions on Large Programs}{rc:demand}
 \todo{Discussion}
 \begin{rcstatement}
     Is is possible to systematically transform an exhaustive state-of-the-art JavaScript analysis into a demand-driven variant that answers targeted questions where the exhaustive analysis fails?
+    \todo{without sacrificing precision?}
 \end{rcstatement}
-\researchchallenge{FooBar}{rc:fp-verify}
-\todo{Discussion}
+\researchchallenge{Identifying Spurious Warnings}{rc:fp-verify}
+\todo{Introduce Java here: Type-based analysis is scalable (modular), but it gives rise to false positives. It is what is used in these settings as it must remain light-weight to work in industry: We can provide citations for this + ask Manu for the motivation behind NullAway over something like full program analysis}
 \begin{rcstatement}
     \todo{Identify false positive warnings with justifications that developers can trust.}
 \end{rcstatement}
