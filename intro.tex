@@ -94,9 +94,21 @@ This raises the first research challenge of this thesis:
     How can a scalable static analysis recover the behavior it misses at dynamic language features, without sacrificing the precision and scalability that made it practical?
 \end{rcstatement}
 \researchchallenge{Answering Questions on Large Programs}{rc:demand}
-\todo{We should discuss here that we keep precision and soundness; and then we can answer localized questions using demand-analysis. That motivates *why* we'd even consider the demand direction; we already have the exhaustive analysis, it works, but not for large programs. We make it demand-driven and now it manages to answer questions that it couldn't before. In the section later on we should discuss the bipolarity of the analysis: either exhaustive is fine, or it dies. That also motivates why you wouldn't just design it as demand-driven from the start, etc...}
+An analysis is only useful if it produces a result within the time and memory available to it.
+As discussed above, changing the precision of the analysis is one way to achieve better scalability, and an analysis may even adapt its precision per program~\cite{DBLP:conf/pldi/SmaragdakisKB14,DBLP:journals/pacmse/XuM26}.
+Points-to analyses are often \emph{bimodal}: on a given program, they either complete comfortably or fail to complete at all, as early imprecision derails the analysis completely~\cite{DBLP:conf/pldi/SmaragdakisKB14}.
+Once an analysis strikes a good balance on most programs, we may therefore want to keep its soundness and precision fixed, since changing them could affect its performance in a non-trivial way, also on the programs it already handles well.
+Yet this may leave certain programs outside the budget of the analysis, typically large ones that require more effort due to their size.
+The questions we may ask about such programs therefore remain unanswered, even when they concern only a small part of the program.
+
+A question about one part of the program can often be answered without analyzing the entire program, which both reduces the amount of code to analyze and avoids parts where the analysis is imprecise.
+This is the central idea behind \emph{demand-driven} analyses~\cite{DBLP:conf/cc/Reps94,DBLP:conf/pldi/HeintzeT01}, which compute only the information necessary to answer an initial question, as opposed to \emph{exhaustive} analyses that compute information for the entire program.
+Most analyses are exhaustive, however, including state-of-the-art analyses for JavaScript which model the many complicated language features with hundreds of rules~\cite{DBLP:journals/pacmpl/LaursenXM24,DBLP:conf/ecoop/ChakrabortyGSM24}.
+Rather than rebuilding a new demand-driven analysis, repeating this complicated modelling process we would like to transform the exhaustive analysis into a demand-driven variant that keeps the same soundness and precision, yet answers questions that the exhaustive analysis cannot answer on large programs.
+
+This raises the second research challenges of this thesis:
 \begin{rcstatement}
-    Is is possible to systematically transform an exhaustive state-of-the-art JavaScript analysis into a demand-driven variant that answers targeted questions where the exhaustive analysis fails, without sacrificing its soundness or precision?
+    Is it possible to systematically transform an exhaustive state-of-the-art JavaScript analysis into a demand-driven variant that answers targeted questions where the exhaustive analysis fails, without sacrificing its soundness or precision?
 \end{rcstatement}
 \researchchallenge{Identifying Spurious Warnings}{rc:fp-verify}
 \todo{Introduce Java here: Type-based analysis is scalable (modular), but it gives rise to false positives. It is what is used in these settings as it must remain light-weight to work in industry: We can provide citations for this + ask Manu for the motivation behind NullAway over something like full program analysis}
