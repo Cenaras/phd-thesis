@@ -102,7 +102,7 @@ Yet this may leave certain programs outside the budget of the analysis, typicall
 The questions we may ask about such programs therefore remain unanswered, even when they concern only a small part of the program.
 
 A question about one part of the program can often be answered without analyzing the entire program, which both reduces the amount of code to analyze and avoids parts where the analysis is imprecise.
-This is the central idea behind \emph{demand-driven} analyses~\cite{DBLP:conf/cc/Reps94,DBLP:conf/pldi/HeintzeT01}, which compute only the information necessary to answer an initial question, as opposed to \emph{exhaustive} analyses that compute information for the entire program.
+This is the central idea behind \emph{demand-driven} analyses~\cite{DBLP:conf/cc/Reps94,DBLP:conf/pldi/HeintzeT01}, which compute only the information necessary to answer an initial \emph{query}, as opposed to \emph{exhaustive} analyses that compute information for the entire program.
 Most analyses are exhaustive, however, including state-of-the-art analyses for JavaScript which model the many complicated language features with hundreds of rules~\cite{DBLP:journals/pacmpl/LaursenXM24,DBLP:conf/ecoop/ChakrabortyGSM24}.
 Rather than rebuilding a new demand-driven analysis, repeating this complicated modelling process we would like to transform the exhaustive analysis into a demand-driven variant that keeps the same soundness and precision, yet answers questions that the exhaustive analysis cannot answer on large programs.
 
@@ -116,34 +116,12 @@ This raises the second research challenges of this thesis:
     \todo{Identify false positive warnings with justifications that developers can trust.}
 \end{rcstatement}
 
-
-% While absolute soundness is an important property in theory, practical analyses tend to sacrifice some degree of soundness to remain scalable. 
-%A sound analysis must account for every behavior a program can exhibit, including behavior that arises from dynamic features such as reflection or dynamically computed properties \todo{-- a pattern not uncommon in dynamic languages like Python or JavaScript~\cite{}}.
-% Modeling such features soundly forces the analysis to over-approximate so much that it becomes both imprecise and slow~\cite{}, resulting in \todo{useless results (when produced)}.
-
-% \todo{Discussion: Soundness is often sacrificed to remain scalable for large programs, in particular to deal with dynamic features, since otherwise the analysis most over-approximate too much.
-% Precision intuitively harms the performance of the analysis, yet it is feasible to construct precision enhancing/preserving techniques that improve performance.
-% }
-
-\begin{comment}
-    Soundness if often treated as an absolute property, but in practice it is relative to a set of assumptions/it is sacrificed.
-    A sound analysis must account for all possible behaviors a program can exhibit; including reflection, native code, dynamic properties etc. Modelling such features soundly often costs so much precision that the analysis fails to scale.
-
-    Some discussion on precision as well
-
-    Scalability is usually measured in analysis time and memory, but for a developer asking a safety question they may only be interested in whether they get the answer or not. 
-
-    All of these properties may interact in non-trivial ways: more precision = less computation = faster. Or more precision = more computation = slower. Soundness can be increased without affecting performance drastically, if it is added in the right places.
-    Scalability can be increased without sacrificing soundness and precision as well. There are a lot of nuances!
-\end{comment}
-
 \section{Contributions}
-% The primary contributions of this thesis is centered around the following list of research papers
 This thesis is based on the following research papers, which constitute its primary contributions.
-Each paper presents a solution to, or otherwise addresses, one of the research challenges described in Section~\ref{sec:challenges}, and the papers are included in full in Part~\ref{part:publications}.
+Each paper addresses, one of the research challenges described in Section~\ref{sec:challenges}, and the papers are included in full in Part~\ref{part:publications}.
 
 {%
-\renewcommand{\theenumi}{P\arabic{enumi}}%
+\renewcommand{\theenumi}{\labelstyle{P\arabic{enumi}}}%
 \renewcommand{\labelenumi}{[\theenumi]}%
 \begin{enumerate}
   \item \label{paper:approx}
@@ -155,7 +133,7 @@ Each paper presents a solution to, or otherwise addresses, one of the research c
   \item \label{paper:demand}
     Mathias Rud Laursen and Anders M{\o}ller.
     \emph{From Exhaustive to Demand-Driven Analysis for JavaScript}.
-    Submitted to PLDI 2027.\todo{confirm venue}
+    Submitted to the ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI 2027).
 
   \item \label{paper:fpverify}
     \todo{Authors}.
@@ -163,8 +141,21 @@ Each paper presents a solution to, or otherwise addresses, one of the research c
     \todo{In preparation; target venue}.
 \end{enumerate}
 }
+\ref{paper:approx} addresses \ref{rc:approx} by proposing \emph{approximate interpretation}, a dynamic analysis technique that is designed to infer values involved in dynamic property accesses, in particular for complex library initialization for Node.js-based JavaScript applications.
+Approximate interpretation executes top-level code of each module and uses forced execution to also explore uncalled functions encountered along the way.
+While doing so, it records the objects and property names involved in dynamic property accesses as \emph{hints}.
+A subsequent scalable, but unsound static points-to and call graph analysis then uses these hints to model the accesses where they occur, instead of ignoring them (or treating them as accesses to any property).
+On real-world Node.js applications, this recovers many of the call edges that the static analysis would otherwise miss, with only a negligible loss of precision.
+We describe approximate interpretation in more detail in \Sref{...} and include the full paper in \Cref{chap:paper-approx}.
 
-\todo{One or two paragraphs: at a very high level, how each paper addresses its research challenge (P1: soundness, P2: scalability, P3: precision/false positives).}
+\ref{paper:demand} addresses \ref{rc:demand} by presenting a set of general principles for systematically deriving Heintze--Tardieu-style demand-driven points-to analyses from exhaustive analyses described using set constraints.
+The approach requires two steps: (1) restrict the propagation of values along the edges of the exhaustive analysis to what a query needs, and (2) add rules that demand the points-to information needed to discover the edges that the analysis creates during solving.
+We define the demand-driven analysis to be correct if it computes the same points-to sets as the exhaustive analysis for every queried variable or token and show that analyses derived from these principles are correct.
+We demonstrate the feasibility of the approach by applying it to a state-of-the-art exhaustive analysis for JavaScript.
+On large applications where the exhaustive analysis fails, the resulting analysis typically determines within seconds whether a vulnerable library function is reachable.
+We describe this approach in more detail in \Sref{...} and include the full paper in \Cref{chap:paper-demand}.
+
+\ref{paper:fpverify} addresses \ref{rc:fp-verify} by \todo{...}
 
 \section{Outline}
 \todo{Outline the remainder of the thesis.}

@@ -46,12 +46,16 @@
 % A simple alternative to e.g. the todonotes package.
 \newcommand{\todo}[1]{{\color[rgb]{.5,0,0}\textbf{$\blacktriangleright$#1$\blacktriangleleft$}}}
 
-% Research challenges: \ref{rc:...} prints "RC1", "RC2", ...
+% Style of the RC and P labels in running text (\ref{rc:...}, \ref{paper:...}).
+\newcommand{\labelstyle}[1]{\textbf{#1}}
+
+% Research challenges: \ref{rc:...} prints "RC1", "RC2", ... in \labelstyle
 \newcounter{rc}
-\renewcommand{\therc}{RC\arabic{rc}}
+\renewcommand{\therc}{\labelstyle{RC\arabic{rc}}}
+% Headings and the table of contents keep a plain "RC1", which also keeps PDF bookmarks clean
 \newcommand{\researchchallenge}[2]{% #1 = title, #2 = label
-  \refstepcounter{rc}\subsection*{\therc: #1}\label{#2}%
-  \addcontentsline{toc}{subsection}{\therc: #1}}
+  \refstepcounter{rc}\subsection*{RC\arabic{rc}: #1}\label{#2}%
+  \addcontentsline{toc}{subsection}{RC\arabic{rc}: #1}}
 % The one-sentence statement of each RC, in the same style as the overarching question
 \newenvironment{rcstatement}{\begin{quote}\itshape}{\end{quote}}
 
@@ -95,7 +99,8 @@
 \part{Publications}
 \label{part:publications}
 
-\include{paper1}
+\include{paper-approx}
+\include{paper-demand}
 
 \backmatter
 
