@@ -1,2 +1,18 @@
 \chapter{Points-to and Call-Graph Analysis}
-\section{Background...}
+\section{Background}
+\emph{Points-to analysis} is a type of analysis that aims to infer which objects program variables may point to during execution of a program.
+It has a wide range of applications in program analysis and often serves as a prerequisite for other types of analysis.
+This is because reasoning about the behavior of a program often requires reasoning about how operations on one variable may affect the values accessed through another.
+As an example consider the two statements \texttt{x.p = v} and \texttt{w = y.p}: whether the value of \texttt{v} may flow to \texttt{w} depends on whether \texttt{x} and \texttt{y} may point to the same object.
+Points-to analysis provides a way to answer such questions by computing, for each variable, a set of objects that the variable may point to, commonly referred to as the \emph{points-to set}.
+
+\todo{call graph analysis is of particular interest...}
+
+
+
+\begin{comment}
+    Describe at a high-level what points-to analysis is.
+    Specify Andersen-style allocation-site abstraction flow insensitive context insensitive.
+    Provide the core language that we will be using in this chapter as well; based on the approx language,
+    and maybe extended with the features from demand
+\end{comment}
