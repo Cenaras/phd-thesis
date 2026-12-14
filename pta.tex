@@ -1,4 +1,4 @@
-\chapter{Points-to and Call-Graph Analysis}
+\chapter{Points-to Analysis}
 \section{Background}
 \emph{Points-to analysis} is a type of analysis that aims to infer which objects program variables may point to during execution of a program.
 It has a wide range of applications in program analysis and often serves as a prerequisite for other types of analysis.
@@ -6,7 +6,26 @@ This is because reasoning about the behavior of a program often requires reasoni
 As an example consider the two statements \texttt{x.p = v} and \texttt{w = y.p}: whether the value of \texttt{v} may flow to \texttt{w} depends on whether \texttt{x} and \texttt{y} may point to the same object.
 Points-to analysis provides a way to answer such questions by computing, for each variable, a set of objects that the variable may point to, commonly referred to as the \emph{points-to set}.
 
-\todo{call graph analysis is of particular interest...}
+Of particular relevance to this thesis is the use of points-to analysis for \emph{call graph construction}.
+A \emph{call graph} is a directed graph that represents the relationship between callers and callees in a program. 
+It describe which functions may call each other, either directly or transitively, and thereby provides a means of reasoning about \emph{reachability} in the program.
+As discussed in Chapter~\ref{chap:intro} determining such reachability is particularly useful in the context of vulnerability detection, where we are interested in knowing whether an application may reach a vulnerable function.
+
+More generally, call graphs form the basis of \emph{interprocedual} program analysis; analyses that reason about program behavior across function boundaries.
+% It describes \todo{how methods may call each other and transitively thereby reachability. reachability is important for vulnerability detection as described in the introduction~\cite{DBLP:conf/issta/NielsenTM21}. call graphs form the basis of \emph{Interprocedual analysis}; that is analysis that crosses method boarders. This may be hard to define from here, and may need a bit more context?}
+
+\todo{call graph analysis is of particular interest... This is because it is needed to detect vulnerabilities, like we said in introduction.
+What is call graph analysis? What is a call graph? Interprocedual analysis? \\
+The relation between pta and cga is particularly apparent in languages with first-class functions such as JS. Explain why. \\
+A large amount of research devoted to points-to analysis (citations). Outline this briefly. In this thesis we look at Andersen style inclusion based pta (which both papers are based on).\\
+Introduce points-to analysis, a core language, outline what it is in more detail, mention the current state-of-the-art of just regular pta (wave propagation, ...).
+} 
+
+\todo{Having presented the general knowledge we should outline the state-of-the-art. We can relate it to our work when we present that, but we should at least spend some time discussing it beforehand.}
+
+\todo{With core language outlined we can show an example of why dynamic property accesses are troubling.
+Then we can present state-of-the-art etc.}
+
 
 
 
