@@ -112,7 +112,7 @@ This raises the second research challenges of this thesis:
 \end{rcstatement}
 \researchchallenge{Identifying Spurious Warnings}{rc:fp-verify}
 The second safety question from the beginning of this chapter, whether a program can crash by dereferncing null, is particularly relevant for Java, where null pointer exceptions are among the most frequent run-time errors~\cite{BanerjeeCS2019,PianykhZL2022}.
-A common way to prevent such exceptions is to run a \emph{nullness checker}, such as NullAway~\cite{BanerjeeCS2019} or the Checker framework's Nullness Checker~%\cite{DietlDEMS2011,Ernst2008}.
+A common way to prevent such exceptions is to run a \emph{nullness checker}, such as NullAway~\cite{BanerjeeCS2019} or the Checker framework's Nullness Checker~\cite{DietlDEMS2011,Ernst2008}.
 \todo{These checkers are modular and designed to run on every build; this is to ensure that no new null pointers are introduced. It is important to mention this because we want the setting to be "these analyses are fast but imprecise" to fit our narrative.}
 
 
