@@ -847,3 +847,78 @@ series = {PLDI '14}
   address =      "Paphos, Cyprus",
   month =        jul,
 }
+@manual{jls,
+  author       = {James Gosling and Bill Joy and Guy Steele and Gilad Bracha and Alex Buckley and Daniel Smith and Gavin Bierman},
+  title        = {The {Java} Language Specification, {Java} {SE} 25 Edition},
+  organization = {Oracle America, Inc.},
+  year         = {2025},
+  url          = {https://docs.oracle.com/javase/specs/jls/se25/html/index.html},
+}
+@inproceedings{10.1145/1390630.1390657,
+author = {Loginov, Alexey and Yahav, Eran and Chandra, Satish and Fink, Stephen and Rinetzky, Noam and Nanda, Mangala},
+title = {Verifying dereference safety via expanding-scope analysis},
+year = {2008},
+isbn = {9781605580500},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/1390630.1390657},
+doi = {10.1145/1390630.1390657},
+abstract = {This paper addresses the challenging problem of verifying the safety of pointer dereferences in real Java programs. We provide an automatic approach to this problem based on a sound interprocedural analysis. We present a staged expanding-scope algorithm for interprocedural abstract interpretation, which invokes sound analysis with partial programs of increasing scope. This algorithm achieves many benefits typical of whole-program interprocedural analysis, but scales to large programs by limiting analysis to small program fragments. To address cases where the static analysis of program fragments fails to prove safety, the analysis also suggests possible annotations which, if a user accepts, ensure the desired properties. Experimental evaluation on a number of Java programs shows that we are able to verify 90\% of all dereferences soundly and automatically, and further reduce the number of remaining dereferences using non-nullness annotations.},
+booktitle = {Proceedings of the 2008 International Symposium on Software Testing and Analysis},
+pages = {213–224},
+numpages = {12},
+keywords = {abstract interpretation, specification inference, static analysis},
+location = {Seattle, WA, USA},
+series = {ISSTA '08}
+}
+@article{karimipour26nullrepair,
+  author = {Nima Karimipour and Pascal Joos and Michael Pradel and Martin Kellogg and Manu Sridharan},
+  title = {{LLM-Based Repair of Static Nullability Errors}},
+  journal = {Proceedings of the ACM on Software Engineering (PACMSE), Volume 3, Issue ISSTA},
+  year = {2026},
+  pages = {526--549},
+  doi = {10.1145/3832114}
+}
+@article{DBLP:journals/pacmpl/LiHZQ24,
+  author       = {Haonan Li and
+                  Yu Hao and
+                  Yizhuo Zhai and
+                  Zhiyun Qian},
+  title        = {Enhancing Static Analysis for Practical Bug Detection: An LLM-Integrated
+                  Approach},
+  journal      = {Proc. {ACM} Program. Lang.},
+  volume       = {8},
+  number       = {{OOPSLA1}},
+  pages        = {474--499},
+  year         = {2024},
+  url          = {https://doi.org/10.1145/3649828},
+  doi          = {10.1145/3649828},
+  timestamp    = {Tue, 03 Mar 2026 19:12:20 +0100},
+  biburl       = {https://dblp.org/rec/journals/pacmpl/LiHZQ24.bib},
+  bibsource    = {dblp computer science bibliography, https://dblp.org}
+}
+
+@article{10.1145/3715729,
+  author    = {Hu, Huimin and Wang, Yingying and Rubin, Julia and Pradel, Michael},
+  title     = {An Empirical Study of Suppressed Static Analysis Warnings},
+  journal   = {Proc. ACM Softw. Eng.},
+  year      = {2025},
+  volume    = {2},
+  number    = {FSE},
+  publisher = {Association for Computing Machinery},
+  address   = {New York, NY, USA},
+  url       = {https://doi.org/10.1145/3715729},
+  doi       = {10.1145/3715729}
+}
+
+@article{SadowskiAEMCJ2018,
+  author  = {Sadowski, Caitlin and Aftandilian, Edward and Eagle, Alex and Miller-Cushon, Liam and Jaspan, Ciera},
+  title   = {Lessons from building static analysis tools at {Google}},
+  journal = {Communications of the ACM},
+  year    = {2018},
+  volume  = {61},
+  number  = {4},
+  pages   = {58--66},
+  month   = mar,
+  doi     = {10.1145/3188720}
+}

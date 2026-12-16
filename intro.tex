@@ -111,21 +111,35 @@ This raises the second research challenges of this thesis:
     Is it possible to systematically transform an exhaustive state-of-the-art JavaScript analysis into a demand-driven variant that answers targeted questions where the exhaustive analysis fails, without sacrificing its soundness or precision?
 \end{rcstatement}
 \researchchallenge{Identifying Spurious Warnings}{rc:fp-verify}
-The second safety question from the beginning of this chapter, whether a program can crash by dereferencing null, is particularly relevant for Java, where null pointer exceptions are among the most frequent run-time errors~\cite{BanerjeeCS2019,PianykhZL2022}.
+The second safety question from the beginning of this chapter, whether a program can crash by dereferencing null, is particularly relevant for Java~\cite{jls}, where null pointer exceptions are among the most frequent run-time errors~\cite{BanerjeeCS2019,PianykhZL2022}.
 A common way to prevent such exceptions is to run a \emph{nullness checker}, such as NullAway~\cite{BanerjeeCS2019} or the Checker Framework's Nullness Checker~\cite{DietlDEMS2011,Ernst2008}.
 Such checkers run on every build \todo{manu citation}, so that a change that may introduce a null pointer exception is rejected before it reaches production~\cite{BanerjeeCS2019}.
-To keep the overhead of each build low, they reason modularly: developers annotate the fields, parameters and return values that may be null, and the checker verifiers each method in isolation, relying on the annotations of other methods instead of analyzing them.
-This makes the checkers fase, but imprecise, as they report a warning whenever they cannot establish from a method and the annotations alone that a dereference is safe, even when the program guarantees safety in some other way.
-For instance, a checker reports a warning at the dereference of a nullable variable even when a method called just before it has already checked that the variable is non-null, since the checker does not look inside that method.
-Such warnings are \emph{false positives}, and every one of them must still be investigated by a developer.
+To keep the overhead of each build low, they reason modularly. Developers annotate the fields, parameters and return values that may be null, and the checker verifies each method in isolation, trusting the annotations of other methods instead of analyzing them.
+This makes such checkers fast but imprecise, since an annotation can express that a value may be null, but not under which conditions it is.
+The checker therefore reports a warning whenever it cannot establish from a method and its annotations alone that a dereference is safe, even when the program guarantees safety in some other way.
+For instance, if a method returns \texttt{true} only when its argument is non-null, its annotations cannot express this, and the checker warns about a dereference that is guarded by a call to that method.
+Such warnings are \emph{false positives}.
 
-Removing false positives in the checker itself would require reasoning across methods, which is exactly what its modular design avoids.
-\todo{there is also the option of more complicated/expressive annotations;}
-\todo{Somethinfg about vetting warnings after the fact to improve precision -- interprocedual analysis doesnt scale. LLMs exist but their verdicts are unreliable and they make mistakes/are unstructured. The "vetting" (bad word) needs to be light weight, autonomous and we need to be able to trust it, e.g., by using verification}
+False positives are particularly problematic when a project first adopts a checker, as all existing warnings must be resolved before a new warning can block the build~\cite{SadowskiAEMCJ2018}.
+A developer must decide for each warning whether it is a false positive, and false positives are typically suppressed, ideally with a comment explaining why the warning is spurious~\cite{10.1145/3715729}.
+A suppression silences the checker permanently, however, so a wrong one may hide a real null pointer exception~\cite{BanerjeeCS2019}.
+Removing false positives in the checker itself would require the interprocedural reasoning of more precise analyses~\cite{10.1145/1390630.1390657}, which is exactly what its modular design avoids.
+Richer annotations, such as method postconditions, can state some of these conditions, yet each such annotation is another specification that a developer must write and maintain.
+The reasons why a warning is spurious are diverse, however: a dereference may be safe because of a guarding method, a key that is known to be in a map, or the lifecycle of a framework, and a principled analysis can only establish the kinds of reasoning it was designed for.
+Large Language Models (LLMs), in contrast, can recognize such reasons in whatever form they take, and thus judge whether a warning is spurious without any developer effort~\cite{karimipour26nullrepair,DBLP:journals/pacmpl/LiHZQ24}, but their reasoning may be flawed, and since their explanations are unstructured prose, a developer must still check every verdict before accepting the suppression.
+What is needed is a technique that identifies false positives automatically and accompanies each suppression with a justification that a developer can check, rather than merely read.
+
+
+
+% Removing false positives in the checker itself would require the interprocedural reasoning of more precise analyses~\cite{10.1145/1390630.1390657}, which is exactly what its modular design avoids.
+% Richer annotations, such as method postconditions, can state some of these conditions, yet each such annotation is another specification that a developer must write and maintain.
+% Alternatively, precision can be regained after the checker has run, by examining only the warnings it reports.
+% Large Language Models (LLMs) can judge whether a warning is spurious without any developer effort~\cite{karimipour26nullrepair,DBLP:journals/pacmpl/LiHZQ24}, but their reasoning may be flawed, \todo{requiring developer effort; which is time consuming because their explanations are unstructured prose}.
+% A practical solution to these problems must therefore work automatically, keep the modular reasoning that makes the checker scale, and provide justifications that can be verified rather than merely read
 
 This raises the third research challenge of this thesis:
 \begin{rcstatement}
-    How can we automatically identify the spurious warnings of a modular nullness checker, with justifications that developers can trust, without giving up the modular reasoning that makes the checker scale?
+    How can we automatically identify the false positives of a modular nullness checker, with justifications that developers can trust before they suppress the warnings?
 \end{rcstatement}
 
 \section{Contributions}
@@ -149,7 +163,7 @@ Each paper addresses, one of the research challenges described in Section~\ref{s
 
   \item \label{paper:fpverify}
     \todo{Authors}.
-    \emph{From LLM Explanations to Verified Facts: Evidence-Based False Positive Detection} (working title).
+    \emph{Verifying False Positive Suppressions of Nullability Warnings}.
     \todo{In preparation; target venue}.
 \end{enumerate}
 }
@@ -170,7 +184,7 @@ We describe this approach in more detail in \Sref{...} and include the full pape
 \ref{paper:fpverify} addresses \ref{rc:fp-verify} by \todo{...}
 
 \section{Outline}
-\todo{Outline the remainder of the thesis.}
+The remainder of this thesis is structured as follows. \todo{...}
 
 \section{\todo{Thoughts on thesis structure}}
 
