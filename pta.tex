@@ -1,37 +1,77 @@
 \chapter{Points-to Analysis}
 \section{Background}
-\emph{Points-to analysis} is a type of analysis that aims to infer which objects program variables may point to during execution of a program.
+\emph{Points-to analysis} is a type of program analysis that aims to infer which objects variables may point to during execution of a program.
 It has a wide range of applications in program analysis and often serves as a prerequisite for other types of analysis.
 This is because reasoning about the behavior of a program often requires reasoning about how operations on one variable may affect the values accessed through another.
-As an example consider the two statements \texttt{x.p = v} and \texttt{w = y.p}: whether the value of \texttt{v} may flow to \texttt{w} depends on whether \texttt{x} and \texttt{y} may point to the same object.
+As an example, consider the two statements \texttt{x.p = v} and \texttt{w = y.p}: whether the value of \texttt{v} may flow to \texttt{w} depends on whether \texttt{x} and \texttt{y} may point to the same object.
 Points-to analysis provides a way to answer such questions by computing, for each variable, a set of objects that the variable may point to, commonly referred to as the \emph{points-to set}.
 
-Of particular relevance to this thesis is the use of points-to analysis for \emph{call graph construction}.
+Of particular relevance to this thesis are \emph{call graphs}.
 A \emph{call graph} is a directed graph that represents the relationship between callers and callees in a program. 
-It describe which functions may call each other, either directly or transitively, and thereby provides a means of reasoning about \emph{reachability} in the program.
-As discussed in Chapter~\ref{chap:intro} determining such reachability is particularly useful in the context of vulnerability detection, where we are interested in knowing whether an application may reach a vulnerable function.
+It describes which functions may call each other, either directly or transitively, and thereby provides a means of \emph{interprocedural} reasoning: reasoning across function boundaries. 
+Following these edges transitively from the entry points of a program determines which functions are \emph{reachable}.
+As discussed in Chapter~\ref{chap:intro}, determining reachability is particularly useful in the context of vulnerability detection, where we are interested in knowing whether an application may reach a vulnerable function.
 
-More generally, call graphs form the basis of \emph{interprocedual} program analysis; analyses that reason about program behavior across function boundaries.
-% It describes \todo{how methods may call each other and transitively thereby reachability. reachability is important for vulnerability detection as described in the introduction~\cite{DBLP:conf/issta/NielsenTM21}. call graphs form the basis of \emph{Interprocedual analysis}; that is analysis that crosses method boarders. This may be hard to define from here, and may need a bit more context?}
+In higher-order programming languages with first-class functions, such as JavaScript, points-to information is essential for call graph construction.
+Functions in such languages are values that can be stored in variables and properties, passed as arguments and returned from other functions. 
+The target functions of a function call \texttt{f(a)} therefore depend on the points-to set of \texttt{f}.
+Consequently, once we know what every program variable may point to, constructing the call graph is straightforward.
 
-\todo{call graph analysis is of particular interest... This is because it is needed to detect vulnerabilities, like we said in introduction.
-What is call graph analysis? What is a call graph? Interprocedual analysis? \\
-The relation between pta and cga is particularly apparent in languages with first-class functions such as JS. Explain why. \\
-A large amount of research devoted to points-to analysis (citations). Outline this briefly. In this thesis we look at Andersen style inclusion based pta (which both papers are based on).\\
-Introduce points-to analysis, a core language, outline what it is in more detail, mention the current state-of-the-art of just regular pta (wave propagation, ...).
-} 
+\subsection{Andersen-Style Points-to Analysis}
+\ref{paper:approx} and \ref{paper:demand} both build on a widely used family of points-to analyses, which we describe in this section.
+As programs may create an unbounded number of objects at run time, an analysis must group them into finitely many \emph{abstract objects}; these analyses use \emph{allocation-site abstraction}~\cite{10.1145/93548.93585}, in which all objects created at the same syntactic allocation site share a single abstract object.
+They are \emph{Andersen-style}~\cite{Andersen1994}, that is, \emph{inclusion-based}: an assignment \texttt{x = y} is modeled by the constraint that the points-to set of \texttt{y} is included in that of \texttt{x}.
+Finally, they are \emph{flow-insensitive}, ignoring the order in which statements are executed, and \emph{context-insensitive}, analyzing each function once regardless of where it is called from.
 
-\todo{Having presented the general knowledge we should outline the state-of-the-art. We can relate it to our work when we present that, but we should at least spend some time discussing it beforehand.}
+To describe how these analyses work, we use the core language of \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}
+It contains object construction and function definitions, function calls, and reads and writes of object properties. \todo{mention what a property is?}
+The language is modeled after JavaScript, but most of the operations exist in other languages with first-class functions and objects. \todo{note that dynamic property reads/writes are not common; mention what they are more in depth.}
 
-\todo{With core language outlined we can show an example of why dynamic property accesses are troubling.
-Then we can present state-of-the-art etc.}
+\begin{figure}[t]
+\centering
+\begin{tabular}{c|c}
+Operation & Informal meaning \\ \hline
+\texttt{\{\}}$_\ell$ & Object construction \\
+$x\;\texttt{=>}_\ell\;E$ & Function definition \\
+$E\texttt{(}E'\texttt{)}$ & Function call \\
+$E\texttt{.}p$ & Static property read \\
+$E\texttt{.}p\;\texttt{=}\;E'$ & Static property write \\
+$E\texttt{[}E'\texttt{]}_\ell$ & Dynamic property read \\
+$E\texttt{[}E'\texttt{]}\;\texttt{=}\;E''$ & Dynamic property write \\
+\end{tabular}
+\caption{Operations in the core language and their informal meaning. Reproduced from \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}.}
+\label{fig:core-language}
+\end{figure}
+
+
+
+
+
+% Second, the analyses are \emph{inclusion-based}, following Andersen~\cite{Andersen1994}, 
+% Third, they are flow-insensitive and fourth they are context-insensitive.
+
+
+% \vspace{5cm}
+% More generally, call graphs form the basis of \emph{interprocedual} program analysis; analyses that reason about program behavior across function boundaries.
+% % It describes \todo{how methods may call each other and transitively thereby reachability. reachability is important for vulnerability detection as described in the introduction~\cite{DBLP:conf/issta/NielsenTM21}. call graphs form the basis of \emph{Interprocedual analysis}; that is analysis that crosses method boarders. This may be hard to define from here, and may need a bit more context?}
+
+% \todo{call graph analysis is of particular interest... This is because it is needed to detect vulnerabilities, like we said in introduction.
+% What is call graph analysis? What is a call graph? Interprocedual analysis? \\
+% The relation between pta and cga is particularly apparent in languages with first-class functions such as JS. Explain why. \\
+% A large amount of research devoted to points-to analysis (citations). Outline this briefly. In this thesis we look at Andersen style inclusion based pta (which both papers are based on).\\
+% Introduce points-to analysis, a core language, outline what it is in more detail, mention the current state-of-the-art of just regular pta (wave propagation, ...).
+% } 
+
+% \todo{Having presented the general knowledge we should outline the state-of-the-art. We can relate it to our work when we present that, but we should at least spend some time discussing it beforehand.}
+
+% \todo{With core language outlined we can show an example of why dynamic property accesses are troubling.
+% Then we can present state-of-the-art etc.}
 
 
 
 
 \begin{comment}
-    Describe at a high-level what points-to analysis is.
-    Specify Andersen-style allocation-site abstraction flow insensitive context insensitive.
-    Provide the core language that we will be using in this chapter as well; based on the approx language,
-    and maybe extended with the features from demand
+    For now, only mention the parts that we think are relevant! Once we begin the discussion part of the papers, we may 
+    want to discuss future works in more detail; for instance the context sensitivity in demand mode; 
+    then if we do so, it may make more sense to go back and discuss context sensitivity here. However, we shouldn't just "flaunt" our knowledge, if it isn't needed.
 \end{comment}
