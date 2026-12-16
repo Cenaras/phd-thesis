@@ -111,12 +111,14 @@ This raises the second research challenges of this thesis:
     Is it possible to systematically transform an exhaustive state-of-the-art JavaScript analysis into a demand-driven variant that answers targeted questions where the exhaustive analysis fails, without sacrificing its soundness or precision?
 \end{rcstatement}
 \researchchallenge{Identifying Spurious Warnings}{rc:fp-verify}
-The second safety question from the beginning of this chapter, whether a program can crash by dereferncing null, is particularly relevant for Java, where null pointer exceptions are among the most frequent run-time errors~\cite{BanerjeeCS2019,PianykhZL2022}.
-A common way to prevent such exceptions is to run a \emph{nullness checker}, such as NullAway~\cite{BanerjeeCS2019} or the Checker framework's Nullness Checker~\cite{DietlDEMS2011,Ernst2008}.
-\todo{These checkers are modular and designed to run on every build; this is to ensure that no new null pointers are introduced. It is important to mention this because we want the setting to be "these analyses are fast but imprecise" to fit our narrative.}
+The second safety question from the beginning of this chapter, whether a program can crash by dereferencing null, is particularly relevant for Java, where null pointer exceptions are among the most frequent run-time errors~\cite{BanerjeeCS2019,PianykhZL2022}.
+A common way to prevent such exceptions is to run a \emph{nullness checker}, such as NullAway~\cite{BanerjeeCS2019} or the Checker Framework's Nullness Checker~\cite{DietlDEMS2011,Ernst2008}.
+Such checkers run on every build \todo{manu citation}, so that a change that may introduce a null pointer exception is rejected before it reaches production~\cite{BanerjeeCS2019}.
+To keep the overhead of each build low, they reason modularly: developers annotate the fields, parameters and return values that may be null, and the checker verifiers each method in isolation, relying on the annotations of other methods instead of analyzing them.
+This makes the checkers fase, but imprecise, as they report a warning whenever they cannot establish from a method and the annotations alone that a dereference is safe, even when the program guarantees safety in some other way.
 
 
-\todo{Introduce Java here: Type-based analysis is scalable (modular), but it gives rise to false positives. It is what is used in these settings as it must remain light-weight to work in industry: We can provide citations for this + ask Manu for the motivation behind NullAway over something like full program analysis}
+
 \begin{rcstatement}
     \todo{Identify false positive warnings with justifications that developers can trust.}
 \end{rcstatement}
