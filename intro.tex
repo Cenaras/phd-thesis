@@ -116,11 +116,16 @@ A common way to prevent such exceptions is to run a \emph{nullness checker}, suc
 Such checkers run on every build \todo{manu citation}, so that a change that may introduce a null pointer exception is rejected before it reaches production~\cite{BanerjeeCS2019}.
 To keep the overhead of each build low, they reason modularly: developers annotate the fields, parameters and return values that may be null, and the checker verifiers each method in isolation, relying on the annotations of other methods instead of analyzing them.
 This makes the checkers fase, but imprecise, as they report a warning whenever they cannot establish from a method and the annotations alone that a dereference is safe, even when the program guarantees safety in some other way.
+For instance, a checker reports a warning at the dereference of a nullable variable even when a method called just before it has already checked that the variable is non-null, since the checker does not look inside that method.
+Such warnings are \emph{false positives}, and every one of them must still be investigated by a developer.
 
+Removing false positives in the checker itself would require reasoning across methods, which is exactly what its modular design avoids.
+\todo{there is also the option of more complicated/expressive annotations;}
+\todo{Somethinfg about vetting warnings after the fact to improve precision -- interprocedual analysis doesnt scale. LLMs exist but their verdicts are unreliable and they make mistakes/are unstructured. The "vetting" (bad word) needs to be light weight, autonomous and we need to be able to trust it, e.g., by using verification}
 
-
+This raises the third research challenge of this thesis:
 \begin{rcstatement}
-    \todo{Identify false positive warnings with justifications that developers can trust.}
+    How can we identify spurious warnings of a modular nullness checker, with justifications that developers can trust, while keeping the \todo{vetting "as lightweight" as the checker itself?} 
 \end{rcstatement}
 
 \section{Contributions}
