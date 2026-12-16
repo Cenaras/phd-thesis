@@ -129,14 +129,6 @@ The reasons why a warning is spurious are diverse, however: a dereference may be
 Large Language Models (LLMs), in contrast, can recognize such reasons in whatever form they take, and thus judge whether a warning is spurious without any developer effort~\cite{karimipour26nullrepair,DBLP:journals/pacmpl/LiHZQ24}, but their reasoning may be flawed, and since their explanations are unstructured prose, a developer must still check every verdict before accepting the suppression.
 What is needed is a technique that identifies false positives automatically and accompanies each suppression with a justification that a developer can check, rather than merely read.
 
-
-
-% Removing false positives in the checker itself would require the interprocedural reasoning of more precise analyses~\cite{10.1145/1390630.1390657}, which is exactly what its modular design avoids.
-% Richer annotations, such as method postconditions, can state some of these conditions, yet each such annotation is another specification that a developer must write and maintain.
-% Alternatively, precision can be regained after the checker has run, by examining only the warnings it reports.
-% Large Language Models (LLMs) can judge whether a warning is spurious without any developer effort~\cite{karimipour26nullrepair,DBLP:journals/pacmpl/LiHZQ24}, but their reasoning may be flawed, \todo{requiring developer effort; which is time consuming because their explanations are unstructured prose}.
-% A practical solution to these problems must therefore work automatically, keep the modular reasoning that makes the checker scale, and provide justifications that can be verified rather than merely read
-
 This raises the third research challenge of this thesis:
 \begin{rcstatement}
     How can we automatically identify the false positives of a modular nullness checker, with justifications that developers can trust before they suppress the warnings?
@@ -145,6 +137,7 @@ This raises the third research challenge of this thesis:
 \section{Contributions}
 This thesis is based on the following research papers, which constitute its primary contributions.
 Each paper addresses, one of the research challenges described in Section~\ref{sec:challenges}, and the papers are included in full in Part~\ref{part:publications}.
+The author of this thesis has contributed substantially to the research, implementation, experimentation and writing of all three papers.
 
 {%
 \renewcommand{\theenumi}{\labelstyle{P\arabic{enumi}}}%
@@ -181,68 +174,75 @@ We demonstrate the feasibility of the approach by applying it to a state-of-the-
 On large applications where the exhaustive analysis fails, the resulting analysis typically determines within seconds whether a vulnerable library function is reachable.
 We describe this approach in more detail in \Sref{...} and include the full paper in \Cref{chap:paper-demand}.
 
-\ref{paper:fpverify} addresses \ref{rc:fp-verify} by \todo{...}
+\ref{paper:fpverify} addresses \ref{rc:fp-verify} by presenting an approach in which an LLM agent identifies false positives of a nullness checker and justifies each one as a sequence of \emph{facts} drawn from a predefined fact language.
+Each fact is a small, modular claim about a few program elements, such as a method postcondition or a guarantee that a value is non-null on all paths within a method.
+A fact may depend on facts stated earlier in the sequence, since justifying a real-world false positive often takes several dependent steps.
+We derive a fact language consisting of 14 fact types from real-world NullAway false positives and pair each fact type with a verifier, such as a pluggable type checker or a dataflow analysis, that checks the fact on a small type-directed slice of the program.
+A developer reviewing a suppression therefore no longer has to retrace the LLM's reasoning, but only has to confirm that the verified facts together explain why the warning is spurious.
+On NullAway warnings from open-source Java projects, the approach finds most false positives with high precision and verifies nearly every fact for which a verifier exists, and in all but one of the fully verified justifications, the facts together show that the warning is spurious.
+We describe this approach in more detail in \Sref{...} and include the full paper in \Cref{chap:paper-fpverify}.
+
 
 \section{Outline}
 The remainder of this thesis is structured as follows. \todo{...}
 
-\section{\todo{Thoughts on thesis structure}}
+% \section{\todo{Thoughts on thesis structure}}
 
-\todo{Program Analysis provides a framework for principled reasoning about behavior of software. We need reliable answers -- answers we can trust, and we need to trust that we can get answers}
-\todo{Thoughts:}
+% \todo{Program Analysis provides a framework for principled reasoning about behavior of software. We need reliable answers -- answers we can trust, and we need to trust that we can get answers}
+% \todo{Thoughts:}
 
-We need an overview that relates our work to the state-of-the-art -- specifying what that is, and why it is insufficient.
+% We need an overview that relates our work to the state-of-the-art -- specifying what that is, and why it is insufficient.
 
-The introduction should probably carry a "this is the common theme that ties the work together".
+% The introduction should probably carry a "this is the common theme that ties the work together".
 
-We need a Chapter with a simple, yet more technical background; pointer analysis; JavaScript; Null Pointer Exceptions; Java, ...
+% We need a Chapter with a simple, yet more technical background; pointer analysis; JavaScript; Null Pointer Exceptions; Java, ...
 
-Chapters that introduce the background, limitations and current state-of-the-art for each of the RQs? For instance Dynamic Determinacy Analysis for dynamic property access;
-\begin{itemize}
-    \item This requires some JS background
-    \item Knowledge of why these things are importantly
-    \item The technical limitations of current SotA: Doesn't scale, unsoundly misses edges, ...
-    \item Program Analysis: Type-based, abstract interpretation (pointer analysis) \& demand-driven analysis -- for each of these sections present:
-    \begin{itemize}
-        \item the background material
-        \item the current state-of-the-art
-        \item gaps in the state-of-the-art / open challenges / what knowledge we have produced with our work. Also questions that remain unsolved can be mentioned here; and we can refer back (future work...)
-    \end{itemize} 
-\end{itemize}
+% Chapters that introduce the background, limitations and current state-of-the-art for each of the RQs? For instance Dynamic Determinacy Analysis for dynamic property access;
+% \begin{itemize}
+%     \item This requires some JS background
+%     \item Knowledge of why these things are importantly
+%     \item The technical limitations of current SotA: Doesn't scale, unsoundly misses edges, ...
+%     \item Program Analysis: Type-based, abstract interpretation (pointer analysis) \& demand-driven analysis -- for each of these sections present:
+%     \begin{itemize}
+%         \item the background material
+%         \item the current state-of-the-art
+%         \item gaps in the state-of-the-art / open challenges / what knowledge we have produced with our work. Also questions that remain unsolved can be mentioned here; and we can refer back (future work...)
+%     \end{itemize} 
+% \end{itemize}
 
-Sections: \emph{Reliability} (Approx, FP-Verify) and \emph{Scalability} (Demand).
-Reliability = gaining higher confidence in the correctness of our analysis. Improving soundness directly fixes this. 
-FP-Verify achieves this by proving LLM assumptions etc. Scalability = Demand; We can even phrase this as reliability as well in the title -- the analysis isn't very reliable if it fails for large programs.
+% Sections: \emph{Reliability} (Approx, FP-Verify) and \emph{Scalability} (Demand).
+% Reliability = gaining higher confidence in the correctness of our analysis. Improving soundness directly fixes this. 
+% FP-Verify achieves this by proving LLM assumptions etc. Scalability = Demand; We can even phrase this as reliability as well in the title -- the analysis isn't very reliable if it fails for large programs.
 
 
-\section{Concrete proposal of structure}
-\textbf{Introduction}
-\begin{itemize}
-    \item problem, challenges, thesis statement, contributions, ...
-\end{itemize}
+% \section{Concrete proposal of structure}
+% \textbf{Introduction}
+% \begin{itemize}
+%     \item problem, challenges, thesis statement, contributions, ...
+% \end{itemize}
 
-\textbf{Program Analysis}
-\begin{itemize}
-    \item 1: Approximation (limit scope; e.g. disallow symbolic execution) -- we should clarify what we \emph{are} and \emph{are not} looking at (and why) -- no symbolic execution, no fuzzing, no ...
-    \item 2: Static, Dynamic, Hybrid
-    \item 3: Soundness, precision, scalability, (approx, fp-verify, demand)
-\end{itemize}
+% \textbf{Program Analysis}
+% \begin{itemize}
+%     \item 1: Approximation (limit scope; e.g. disallow symbolic execution) -- we should clarify what we \emph{are} and \emph{are not} looking at (and why) -- no symbolic execution, no fuzzing, no ...
+%     \item 2: Static, Dynamic, Hybrid
+%     \item 3: Soundness, precision, scalability, (approx, fp-verify, demand)
+% \end{itemize}
 
-\textbf{Pointer Analysis}
-\begin{itemize}
-    \item 1: background -- andersen, wave propagation, ...
-    \item 2: soundness (approx): problem, existing work, contribution/limitation, relate...
-    \item 3: scalability (demand): similar...
-\end{itemize}
+% \textbf{Pointer Analysis}
+% \begin{itemize}
+%     \item 1: background -- andersen, wave propagation, ...
+%     \item 2: soundness (approx): problem, existing work, contribution/limitation, relate...
+%     \item 3: scalability (demand): similar...
+% \end{itemize}
 
-\textbf{Type-based/null-safe analysis}
-\begin{itemize}
-    \item 1: background -- pluggable types
-    \item 2: false positive detection (fp-verify)
-\end{itemize}
+% \textbf{Type-based/null-safe analysis}
+% \begin{itemize}
+%     \item 1: background -- pluggable types
+%     \item 2: false positive detection (fp-verify)
+% \end{itemize}
 
-\textbf{Conclusion}
-\begin{itemize}
-    \item thesis statement revised, ...
-\end{itemize}
+% \textbf{Conclusion}
+% \begin{itemize}
+%     \item thesis statement revised, ...
+% \end{itemize}
 
