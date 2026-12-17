@@ -37,17 +37,19 @@ In languages such as Java, dynamic property accesses are only possible through r
 
 \begin{figure}[t]
 \centering
-\begin{tabular}{c|c}
-Operation & Informal meaning \\ \hline
-\code{\{\}}$_\ell$ & Object construction \\
-$x$\;\code{=>}$_\ell$\;$E$ & Function definition \\
-$E$\code{(}$E'$\code{)} & Function call \\
-$E$\code{.}$p$ & Static property read \\
-$E$\code{.}$p$ \code{=} $E'$ & Static property write \\
-$E$\code{[}$E'$\code{]}$_\ell$ & Dynamic property read \\
-$E$\code{[}$E'$\code{]} \code{=} $E''$ & Dynamic property write \\
+\begin{tabular}{l|l}
+Statement & Informal meaning \\ \hline
+$x\;\code{=}\;\code{\{\}}_\ell$ & Object construction \\
+$x\;\code{=}\;\lambda_\ell\,y$ & Definition of a function with parameter $y$ \\
+$\code{return}_\ell\;x$ & Return from the function labeled $\ell$ \\
+$x\;\code{=}\;y$ & Assignment \\
+$x\;\code{=}\;y\code{(}z\code{)}$ & Function call \\
+$x\;\code{=}\;y\code{.}p$ & Static property read \\
+$x\code{.}p\;\code{=}\;y$ & Static property write \\
+$x\;\code{=}\;y\code{[}z\code{]}_\ell$ & Dynamic property read \\
+$x\code{[}z\code{]}\;\code{=}\;y$ & Dynamic property write \\
 \end{tabular}
-\caption{Operations in the core language and their informal meaning. Reproduced from \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}.}
+\caption{Statements of the core language and their informal meaning. Adapted from~\ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}.}
 \label{fig:core-language}
 \end{figure}
 
@@ -57,8 +59,35 @@ For each expression $E$ the \emph{constraint variable} $\con{E}$ is the set of a
 Similarly, for each abstract value $t$ and property name $p$, the constraint variable $\con{t\code{.}p}$ is the set of abstract values that property $p$ of the objects represented by $t$ may hold. \todo{such analyses that distinguish (object, field) pairs are field-sensitive}.
 
 The analysis models the program as a set of \emph{constraints} over tokens and constraint variables, where each constraint describes how tokens may flow in the program.
-\todo{figure pointing to the constraints}.
+Figure~\ref{fig:constraint-rules} shows the constraints that each operation in the core language (excluding dynamic property access operations) gives rise to.
+Object construction and function definition introduce abstract new values \todo{representing the new objects created at runtime like this...}.
 
+
+
+
+\begin{figure}[t]
+\begin{mathpar}
+\inferrule*[left=Obj]{x\;\code{=}\;\code{\{\}}_\ell}{t_\ell \in \con{x}}
+\and
+\inferrule*[left=Fun]{x\;\code{=}\;\lambda_\ell\,y}{t_\ell \in \con{x}}
+\and
+\inferrule*[left=Assign]{x\;\code{=}\;y}{\con{y} \subseteq \con{x}}
+\\
+\inferrule*[left=Call]
+  {x\;\code{=}\;y\code{(}z\code{)} \\ w\;\code{=}\;\lambda_\ell\,a \\ t_\ell \in \con{y}}
+  {\con{z} \subseteq \con{a}}
+\and
+\inferrule*[left=Return]
+  {x\;\code{=}\;y\code{(}z\code{)} \\ \code{return}_\ell\;r \\ t_\ell \in \con{y}}
+  {\con{r} \subseteq \con{x}}
+\\
+\inferrule*[left=Load]{x\;\code{=}\;y\code{.}p \\ t \in \con{y}}{\con{t\code{.}p} \subseteq \con{x}}
+\and
+\inferrule*[left=Store]{x\code{.}p\;\code{=}\;y \\ t \in \con{x}}{\con{y} \subseteq \con{t\code{.}p}}
+\end{mathpar}
+\caption{Constraint rules for the statements of the core language, excluding dynamic property accesses. A statement in a premise means that the statement occurs in the program.}
+\label{fig:constraint-rules}
+\end{figure}
 
 % \todo{Each contraint represents how abstract values flow in the program, and the least solution to the set of constraints gives the points to relation -- some citation to monotone theory and fixpoint computations?}
 % The analysis uses three kinds of constraints, where $c$ and $d$ range over constraint variables.
