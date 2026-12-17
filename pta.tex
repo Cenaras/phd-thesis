@@ -23,9 +23,13 @@ As programs may create an unbounded number of objects at run time, an analysis m
 They are \emph{Andersen-style}~\cite{Andersen1994}, that is, \emph{inclusion-based}: an assignment \texttt{x = y} is modeled by the constraint that the points-to set of \texttt{y} is included in that of \texttt{x}.
 Finally, they are \emph{flow-insensitive}, ignoring the order in which statements are executed, and \emph{context-insensitive}, analyzing each function once regardless of where it is called from.
 
-To describe how these analyses work, we use the core language of \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}
-It contains object construction and function definitions, function calls, and reads and writes of \emph{object properties}, \todo{clarify what a property is (other name than in Java for instance)}. \todo{object properties may be added during run time as well...}
-The language is modeled after JavaScript, but most of the operations exist in other languages with first-class functions and objects whose properties may be added during run time. \todo{note that dynamic property reads/writes are not common; mention what they are more in depth.}
+To describe how these analyses work, we use the core language of \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}, shown in Figure~\ref{fig:core-language}.
+It contains object construction, function definitions, function calls, and reads and writes of object \emph{properties}. A property is a named value stored in an object, similar to fields in Java, except that properties are not fixed by declarations: they can be added to an object at any point during execution.
+The language is modeled after JavaScript, but most of the operations exist in other languages with first-class functions and such objects.
+Properties are accessed in two ways. In a \emph{static} property access $E\texttt{.}p$, the property $p$ is known at compile-time, whereas in a \emph{dynamic} property access, $E\texttt{[}E'\texttt{]}$, the property accessed is the value of the expression $E'$ and is therefore in general known only at run time.
+Dynamic property accesses have no counterpart in languages like Java, where every field access statically, but they are widely used in JavaScript~\cite{DBLP:conf/pldi/RichardsLBV10}.
+Control-flow constructs such as conditionals and loops are omitted, since a flow-insensitive analysis ignores them.
+Finally, for certain operations, the label $\ell$ describes the location in the program.
 
 \begin{figure}[t]
 \centering
