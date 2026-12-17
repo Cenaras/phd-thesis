@@ -61,7 +61,7 @@ The analysis models the program as a set of \emph{constraints} over tokens and c
 The analysis uses three kinds of constraints, where $c$ and $d$ range over constraint variables.
 An \emph{inclusion constraint} $t \in c$ states that the abstract value $t$ must be included in the constraint variable $c$, that it $t$ is part of the points-to set of $c$. This may also be expressed as $t \in pts(c)$
 A \emph{subset constraint} $c \sqsubseteq d$ states that every token in the points-to set of $c$ is also in that of $d$.
-A \emph{universally quantified constraint} $\forall t \in c\colon \Phi$ makes the constraints $\Phi$ conditional on the points-to set of $c$: they must hold for evey 
+A \emph{universally quantified constraint} $\forall t \in c\colon \Phi$ makes the constraints $\Phi$ conditional on the points-to set of $c$: they must hold for every token $t$ in $c$, so whenever a token is added to $c$ this gives rise to new constraints.
 
 
 
