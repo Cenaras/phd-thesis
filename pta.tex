@@ -67,6 +67,11 @@ Figure~\ref{fig:constraint-rules} shows the constraints that each operation in t
 \todo{Describe the remaining rules; conditional constraints, ...}
 The least solution to the constraints gives the points-to sets of the program~\cite{nielson1999principles,spa}, and the call graph can be read directly from it: a call $E\code{(}E'\code{)}$ has an edge to every function whose token is in $\con{E}$.
 
+The least solution can be computed by starting from empty points-to sets, adding tokens and solving constraints, until all constraints are satisfied; a so-called \emph{fixpoint}~\cite{spa}\todo{fixpoint citation}.
+Solvers typically represent the constraints as a \emph{constraint graph}, whose nodes are constraint variables and edges represent subset constraints that propagate tokens~\cite{DBLP:conf/cgo/PereiraB09,DBLP:conf/pldi/HardekopfL07}.
+When a token reaches a constraint variable that has conditional constraints the solver instantiates those constraints for the token and adds the resulting edges to the graph.
+
+
 \todo{How solving works; briefly? needed for demand + can be useful for approx; since "solving the dynamic property accesses requires severe over-approximation"...}
 
 
