@@ -67,11 +67,12 @@ Figure~\ref{fig:constraint-rules} shows the constraints that each operation in t
 \todo{Describe the remaining rules; conditional constraints, ...}
 The least solution to the constraints gives the points-to sets of the program~\cite{nielson1999principles,spa}, and the call graph can be read directly from it: a call $E\code{(}E'\code{)}$ has an edge to every function whose token is in $\con{E}$.
 
-The least solution can be computed iteratively: starting from the empty points-to sets, the analysis adds tokens to them as enforced by the constraints, until akk constraints are satisfied.
+The least solution can be computed iteratively: starting from the empty points-to sets, the analysis adds tokens to them as enforced by the constraints, until all constraints are satisfied.
 The result is the \emph{least fixpoint} of the constraints~\cite{spa,Tarski1955}.
-Solvers typically represent the constraints as a \emph{constraint graph}, whose nodes are constraint variables and whose edges are subset constraints, that propagate tokens~\cite{DBLP:conf/cgo/PereiraB09,DBLP:conf/pldi/HardekopfL07}.
-When a token reaches a constraint variable that has conditional constraintsm such as the callee of a call, the solver instantiates those constraints for the token and adds the resulting edges to the graph.
-As the number of tokens and constraint variables are finite, this process terminates. Such an analysis is an \emph{exhaustive} analysis since it computes the points-to sets of all constraint variables in the program.
+Solvers typically represent the constraints as a \emph{constraint graph}, whose nodes are constraint variables and whose edges are subset constraints along which tokens are propagated~\cite{DBLP:conf/cgo/PereiraB09,DBLP:conf/pldi/HardekopfL07}.
+When a token reaches a constraint variable that has conditional constraints, such as the callee of a call, the solver instantiates those constraints for the token and adds the resulting edges to the graph.
+As the numbers of tokens and constraint variables are finite, this process terminates.
+Since it computes the points-to sets of all constraint variables in the program, such an analysis is called \emph{exhaustive}.
 
 \begin{figure}[t]
 \begin{mathpar}
