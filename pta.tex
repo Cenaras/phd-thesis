@@ -3,7 +3,7 @@
 \emph{Points-to analysis} is a type of program analysis that aims to infer which objects variables may point to during execution of a program.
 It has a wide range of applications in program analysis and often serves as a prerequisite for other types of analysis.
 This is because reasoning about the behavior of a program often requires reasoning about how operations on one variable may affect the values accessed through another.
-As an example, consider the two statements \texttt{x.p = v} and \texttt{w = y.p}: whether the value of \texttt{v} may flow to \texttt{w} depends on whether \texttt{x} and \texttt{y} may point to the same object.
+As an example, consider the two statements \code{x.p = v} and \code{w = y.p}: whether the value of \code{v} may flow to \code{w} depends on whether \code{x} and \code{y} may point to the same object.
 Points-to analysis provides a way to answer such questions by computing, for each variable, a set of objects that the variable may point to, commonly referred to as the \emph{points-to set}.
 
 Of particular relevance to this thesis are \emph{call graphs}.
@@ -14,34 +14,38 @@ As discussed in Chapter~\ref{chap:intro}, determining reachability is particular
 
 In higher-order programming languages with first-class functions, such as JavaScript, points-to information is essential for call graph construction.
 Functions in such languages are values that can be stored in variables and properties, passed as arguments and returned from other functions. 
-The target functions of a function call \texttt{f(a)} therefore depend on the points-to set of \texttt{f}.
+The target functions of a function call \code{f(a)} therefore depend on the points-to set of \code{f}.
 Consequently, once we know what every program variable may point to, constructing the call graph is straightforward.
 
 \subsection{Andersen-Style Points-to Analysis}
 \ref{paper:approx} and \ref{paper:demand} both build on a widely used family of points-to analyses, which we describe in this section.
 As programs may create an unbounded number of objects at run time, an analysis must group them into finitely many \emph{abstract objects}; these analyses use \emph{allocation-site abstraction}~\cite{10.1145/93548.93585}, in which all objects created at the same syntactic allocation site share a single abstract object.
-They are \emph{Andersen-style}~\cite{Andersen1994}, that is, \emph{inclusion-based}: an assignment \texttt{x = y} is modeled by the constraint that the points-to set of \texttt{y} is included in that of \texttt{x}.
+They are \emph{Andersen-style}~\cite{Andersen1994}, that is, \emph{inclusion-based}: an assignment \code{x = y} is modeled by the constraint that the points-to set of \code{y} is included in that of \code{x}.
 Finally, they are \emph{flow-insensitive}, ignoring the order in which statements are executed, and \emph{context-insensitive}, analyzing each function once regardless of where it is called from.
 
 To describe how these analyses work, we use the core language of \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}, shown in Figure~\ref{fig:core-language}.
-It contains object construction, function definitions, function calls, and reads and writes of object \emph{properties}. A property is a named value stored in an object, similar to fields in Java, except that properties are not fixed by declarations: they can be added to an object at any point during execution.
-The language is modeled after JavaScript, but most of the operations exist in other languages with first-class functions and such objects.
-Properties are accessed in two ways. In a \emph{static} property access $E\texttt{.}p$, the property $p$ is known at compile-time, whereas in a \emph{dynamic} property access, $E\texttt{[}E'\texttt{]}$, the property accessed is the value of the expression $E'$ and is therefore in general known only at run time.
-Dynamic property accesses have no counterpart in languages like Java, where every field access statically, but they are widely used in JavaScript~\cite{DBLP:conf/pldi/RichardsLBV10}.
+It contains object construction, function definitions, function calls, and reads and writes of object \emph{properties}.
+The language is modeled after JavaScript, but most of the operations exist in other languages with first-class functions and objects whose properties may be added during run time.
 Control-flow constructs such as conditionals and loops are omitted, since a flow-insensitive analysis ignores them.
-Finally, for certain operations, the label $\ell$ describes the location in the program.
+Object constructions and function definitions carry a label $\ell$ that identifies their allocation site, which the analysis uses to name the abstract object they create.
+Dynamic property reads are labeled as well, because \ref{paper:approx} records which objects are observed at each such read during execution; we return to this in \Sref{sec:approx}.
+
+A property is a named value stored in an object, similar to fields in Java, except that properties are not fixed by declarations: they can be added to an object at any point during execution.
+Properties are accessed in two ways.
+In a \emph{static} property access $E$\code{.}$p$, the property name $p$ is written in the program text, whereas in a \emph{dynamic} property access $E$\code{[}$E'$\code{]}, the name is the value of the expression $E'$ and is therefore in general known only at run time.
+In languages such as Java, dynamic property accesses are only possible through reflection, but they are widely used in JavaScript~\cite{DBLP:conf/pldi/RichardsLBV10}.
 
 \begin{figure}[t]
 \centering
 \begin{tabular}{c|c}
 Operation & Informal meaning \\ \hline
-\texttt{\{\}}$_\ell$ & Object construction \\
-$x\;\texttt{=>}_\ell\;E$ & Function definition \\
-$E\texttt{(}E'\texttt{)}$ & Function call \\
-$E\texttt{.}p$ & Static property read \\
-$E\texttt{.}p\;\texttt{=}\;E'$ & Static property write \\
-$E\texttt{[}E'\texttt{]}_\ell$ & Dynamic property read \\
-$E\texttt{[}E'\texttt{]}\;\texttt{=}\;E''$ & Dynamic property write \\
+\code{\{\}}$_\ell$ & Object construction \\
+$x$\;\code{=>}$_\ell$\;$E$ & Function definition \\
+$E$\code{(}$E'$\code{)} & Function call \\
+$E$\code{.}$p$ & Static property read \\
+$E$\code{.}$p$ \code{=} $E'$ & Static property write \\
+$E$\code{[}$E'$\code{]}$_\ell$ & Dynamic property read \\
+$E$\code{[}$E'$\code{]} \code{=} $E''$ & Dynamic property write \\
 \end{tabular}
 \caption{Operations in the core language and their informal meaning. Reproduced from \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}.}
 \label{fig:core-language}

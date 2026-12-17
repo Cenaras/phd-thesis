@@ -30,7 +30,7 @@
 % Font
 \usepackage{mathptmx}
 \renewcommand*\sfdefault{lmss}
-\renewcommand*\ttdefault{txtt}
+\usepackage[varqu,scaled=0.95]{zi4} % Inconsolata, as in the ACM papers
 
 \usepackage{microtype}
 
@@ -44,6 +44,42 @@
 \usepackage[bookmarks,pagebackref]{hyperref}
 
 % A simple alternative to e.g. the todonotes package.
+% Code formatting, following the Approx paper
+\usepackage{stmaryrd}
+\usepackage{listings}
+\definecolor{keywordcolor}{rgb}{0.0, 0.0, 0.5}
+\definecolor{stringcolor}{rgb}{0.0, 0.3, 0.0}
+\definecolor{commentcolor}{rgb}{0.12,0.38,0.18}
+\definecolor{linenumcolor}{rgb}{0.3, 0.3, 0.3}
+\lstdefinelanguage{JavaScript}{
+  morekeywords={typeof, new, true, false, catch, function, return, null, switch, var, let, const, if, in, while, do, else, case, break, for},
+  morecomment=[s]{/*}{*/},
+  morecomment=[l]//,
+  morestring=[b]",
+  morestring=[b]'
+}
+\lstset{
+  language=JavaScript,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{keywordcolor}\ttfamily,
+  stringstyle=\color{stringcolor}\ttfamily,
+  commentstyle=\color{commentcolor}\ttfamily,
+  escapeinside={/*@}{@*/},
+  numbers=left,
+  numbersep=5pt,
+  numberstyle=\scriptsize\color{linenumcolor},
+  showstringspaces=false,
+  columns=fullflexible,
+  xleftmargin=2em
+}
+\newcommand{\code}[1]{%
+  \relax\ifmmode
+    \mathtt{#1}%
+  \else
+    \lstinline[basicstyle=\ttfamily\small]{#1}%
+  \fi
+}
+\newcommand{\con}[1]{\ensuremath{\llbracket #1 \rrbracket}}
 \newcommand{\todo}[1]{{\color[rgb]{.5,0,0}\textbf{$\blacktriangleright$#1$\blacktriangleleft$}}}
 
 % Style of the RC and P labels in running text (\ref{rc:...}, \ref{paper:...}).
