@@ -51,10 +51,14 @@ $E$\code{[}$E'$\code{]} \code{=} $E''$ & Dynamic property write \\
 \label{fig:core-language}
 \end{figure}
 
-The analysis converts a source program, written in the core language, into a set of \emph{constraints} over finite sets of abstract values.
-As the analysis uses allocation-site abstraction, each syntactic object construction \code{\{\}}$_\ell$ or function definition $x$\;\code{=>}$_\ell$\;$E$ is represented by an abstract object $t_{\ell}$, also known as a \emph{token}.
+To compute the points-to sets, the analysis needs a finite representation of both the objects that a program creates and the places where they may be stored.
+As the analysis uses allocation-site abstraction, each syntactic object construction \code{\{\}}$_\ell$ or function definition $x$\;\code{=>}$_\ell$\;$E$ is represented by an abstract object $t_{\ell}$, also called a \emph{token}.
 For each expression $E$ the \emph{constraint variable} $\con{E}$ is the set of abstract values that $E$ may evaluate to, that is, its points-to set.
 Similarly, for each abstract value $t$ and property name $p$, the constraint variable $\con{t\code{.}p}$ is the set of abstract values that property $p$ of the objects represented by $t$ may hold. \todo{such analyses that distinguish (object, field) pairs are field-sensitive}.
+
+\todo{to perform the analysis we model the input program from the source language using a set of constraints...}
+
+% The analysis converts a source program, written in the core language, into a set of \emph{constraints} over finite sets of abstract values.
 
 
 
