@@ -23,11 +23,12 @@ As programs may create an unbounded number of objects at run time, an analysis m
 They are \emph{Andersen-style}~\cite{Andersen1994}, that is, \emph{inclusion-based}: an assignment \code{x = y} is modeled by the constraint that the points-to set of \code{y} is included in that of \code{x}.
 Finally, they are \emph{flow-insensitive}, ignoring the order in which statements are executed, and \emph{context-insensitive}, analyzing each function once regardless of where it is called from.
 
-To describe how these analyses work, we use the core language of \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}, shown in Figure~\ref{fig:core-language}.
-It contains object construction, function definitions, function calls, and reads and writes of object \emph{properties}.
+To describe how these analyses work, we use an adaptation of the core language from \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}, shown in Figure~\ref{fig:core-language}.
+It contains object construction, function definitions and returns, assignments, function calls, and reads and writes of object \emph{properties}.
 The language is modeled after JavaScript, but most of the operations exist in other languages with first-class functions and objects whose properties may be added during run time.
 Control-flow constructs such as conditionals and loops are omitted, since a flow-insensitive analysis ignores them.
 Object constructions and function definitions carry a label $\ell$ that identifies their allocation site, which the analysis uses to name the abstract object they create.
+A return $\code{return}_\ell\;E$ carries the label of the function it returns from, which connects the return to the definition of that function.
 Dynamic property reads are labeled as well, because \ref{paper:approx} records which objects are observed at each such read during execution; we return to this in \Sref{sec:approx}.
 
 A property is a named value stored in an object, similar to fields in Java, except that properties are not fixed by declarations: they can be added to an object at any point during execution.
@@ -38,7 +39,7 @@ In languages such as Java, dynamic property accesses are only possible through r
 \begin{figure}[t]
 \centering
 \begin{tabular}{l|l}
-Operation & Informal meaning \\ \hline
+Statement & Informal meaning \\ \hline
 $\code{\{\}}_\ell$ & Object construction \\
 $x\;\code{=>}_\ell\;E$ & Function definition \\
 $\code{return}_\ell\;E$ & Return from the function labeled $\ell$ \\
@@ -49,7 +50,7 @@ $E\code{.}p\;\code{=}\;E'$ & Static property write \\
 $E\code{[}E'\code{]}_\ell$ & Dynamic property read \\
 $E\code{[}E'\code{]}\;\code{=}\;E''$ & Dynamic property write \\
 \end{tabular}
-\caption{Operations in the core language and their informal meaning. Adapted from~\ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}.}
+\caption{Statements in the core language and their informal meaning. Adapted from~\ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}.}
 \label{fig:core-language}
 \end{figure}
 
