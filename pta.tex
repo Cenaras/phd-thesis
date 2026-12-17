@@ -61,8 +61,8 @@ Similarly, for each abstract value $t$ and property name $p$, the constraint var
 
 The analysis models the program as a set of \emph{constraints} over tokens and constraint variables, where each constraint describes how tokens may flow in the program.
 Figure~\ref{fig:constraint-rules} shows the constraints that each operation in the core language (excluding dynamic property access operations) gives rise to.
-Object construction and function definition introduce abstract new values \todo{representing the new objects created at runtime like this...}.
-
+Object construction and function definition introduce abstract new values via \emph{inclusion constraints} \todo{representing the new objects created at runtime like this...}.
+Assignments propagate abstract values through \emph{subset constraints} \todo{that model flow of values}
 
 
 
