@@ -51,29 +51,14 @@ $E$\code{[}$E'$\code{]} \code{=} $E''$ & Dynamic property write \\
 \label{fig:core-language}
 \end{figure}
 
+The analysis converts a source program, written in the core language, into a set of \emph{constraints} over finite sets of abstract values.
+As the analysis uses allocation-site abstraction, each syntactic object construction \code{\{\}}$_\ell$ or function definition $x$\;\code{=>}$_\ell$\;$E$ is represented by an abstract object $t_{\ell}$, also known as a \emph{token}.
+For each expression $E$ the \emph{constraint variable} $\con{E}$ is the set of abstract values that $E$ may evaluate to, that is, its points-to set.
+Similarly, for each abstract value $t$ and property name $p$, the constraint variable $\con{t\code{.}p}$ is the set of abstract values that property $p$ of the objects represented by $t$ may hold. \todo{such analyses that distinguish (object, field) pairs are field-sensitive}.
 
 
 
 
-% Second, the analyses are \emph{inclusion-based}, following Andersen~\cite{Andersen1994}, 
-% Third, they are flow-insensitive and fourth they are context-insensitive.
-
-
-% \vspace{5cm}
-% More generally, call graphs form the basis of \emph{interprocedual} program analysis; analyses that reason about program behavior across function boundaries.
-% % It describes \todo{how methods may call each other and transitively thereby reachability. reachability is important for vulnerability detection as described in the introduction~\cite{DBLP:conf/issta/NielsenTM21}. call graphs form the basis of \emph{Interprocedual analysis}; that is analysis that crosses method boarders. This may be hard to define from here, and may need a bit more context?}
-
-% \todo{call graph analysis is of particular interest... This is because it is needed to detect vulnerabilities, like we said in introduction.
-% What is call graph analysis? What is a call graph? Interprocedual analysis? \\
-% The relation between pta and cga is particularly apparent in languages with first-class functions such as JS. Explain why. \\
-% A large amount of research devoted to points-to analysis (citations). Outline this briefly. In this thesis we look at Andersen style inclusion based pta (which both papers are based on).\\
-% Introduce points-to analysis, a core language, outline what it is in more detail, mention the current state-of-the-art of just regular pta (wave propagation, ...).
-% } 
-
-% \todo{Having presented the general knowledge we should outline the state-of-the-art. We can relate it to our work when we present that, but we should at least spend some time discussing it beforehand.}
-
-% \todo{With core language outlined we can show an example of why dynamic property accesses are troubling.
-% Then we can present state-of-the-art etc.}
 
 
 
