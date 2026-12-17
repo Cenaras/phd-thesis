@@ -74,7 +74,7 @@
 }
 \newcommand{\code}[1]{%
   \relax\ifmmode
-    \mathtt{#1}%
+    \textnormal{\ttfamily\small #1}%
   \else
     \lstinline[basicstyle=\ttfamily\small]{#1}%
   \fi
