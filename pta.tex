@@ -61,11 +61,11 @@ Similarly, for each abstract value $t$ and property name $p$, the constraint var
 
 The analysis models the program as a set of \emph{constraints} over tokens and constraint variables, where each constraint describes how tokens may flow in the program.
 Figure~\ref{fig:constraint-rules} shows the constraints that each operation in the core language (excluding dynamic property access operations) gives rise to.
-\textsc{Obj} and \textsc{Fun} introduce new tokens through \emph{inclusion constraints}: $t_{\ell} \in \con{\code{\{\}}_\ell}$ states that the object construction labelled $\ell$ evaluates to an object represented by $t_{\ell}$, and similarly for function definitions.
+\textsc{Obj} and \textsc{Fun} introduce new tokens through \emph{inclusion constraints}: $t_{\ell} \in \con{\code{\{\}}_\ell}$ states that the object construction labeled $\ell$ evaluates to an object represented by $t_{\ell}$, and similarly for function definitions.
 \textsc{Assign} models the flow of values with a \emph{subset constraint}: $\con{E} \subseteq \con{x}$ states that every token that $E$ may evaluate to may also be stored in $x$.
 \todo{Consider if this should be inference style or constraint style; dont copy other papers, but it may make sense to reuse their representation to make the connection easier...}
 \todo{Describe the remaining rules; conditional constraints, ...}
-The least solution to the cosntraints gives the points-to sets of the program~\cite{nielson1999principles,spa}, and the call graph can be read directly from it: a call $E\code{(}E'\code{)}$ has an edge to every function whose token is in $\con{E}$.
+The least solution to the constraints gives the points-to sets of the program~\cite{nielson1999principles,spa}, and the call graph can be read directly from it: a call $E\code{(}E'\code{)}$ has an edge to every function whose token is in $\con{E}$.
 
 
 
