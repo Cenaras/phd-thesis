@@ -24,8 +24,8 @@ They are \emph{Andersen-style}~\cite{Andersen1994}, that is, \emph{inclusion-bas
 Finally, they are \emph{flow-insensitive}, ignoring the order in which statements are executed, and \emph{context-insensitive}, analyzing each function once regardless of where it is called from.
 
 To describe how these analyses work, we use the core language of \ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}
-It contains object construction and function definitions, function calls, and reads and writes of object properties. \todo{mention what a property is?}
-The language is modeled after JavaScript, but most of the operations exist in other languages with first-class functions and objects. \todo{note that dynamic property reads/writes are not common; mention what they are more in depth.}
+It contains object construction and function definitions, function calls, and reads and writes of \emph{object properties}, \todo{clarify what a property is (other name than in Java for instance)}. \todo{object properties may be added during run time as well...}
+The language is modeled after JavaScript, but most of the operations exist in other languages with first-class functions and objects whose properties may be added during run time. \todo{note that dynamic property reads/writes are not common; mention what they are more in depth.}
 
 \begin{figure}[t]
 \centering
