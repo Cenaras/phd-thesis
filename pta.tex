@@ -67,6 +67,8 @@ Figure~\ref{fig:constraint-rules} shows the constraints that each operation in t
 \todo{Describe the remaining rules; conditional constraints, ...}
 The least solution to the constraints gives the points-to sets of the program~\cite{nielson1999principles,spa}, and the call graph can be read directly from it: a call $E\code{(}E'\code{)}$ has an edge to every function whose token is in $\con{E}$.
 
+\todo{How solving works; briefly? needed for demand + can be useful for approx; since "solving the dynamic property accesses requires severe over-approximation"...}
+
 
 
 \begin{figure}[t]
@@ -93,21 +95,26 @@ The least solution to the constraints gives the points-to sets of the program~\c
 \label{fig:constraint-rules}
 \end{figure}
 
-% \todo{Each contraint represents how abstract values flow in the program, and the least solution to the set of constraints gives the points to relation -- some citation to monotone theory and fixpoint computations?}
-% The analysis uses three kinds of constraints, where $c$ and $d$ range over constraint variables.
-% An \emph{inclusion constraint} $t \in c$ states that the abstract value $t$ must be included in the constraint variable $c$, that it $t$ is part of the points-to set of $c$. This may also be expressed as $t \in pts(c)$
-% A \emph{subset constraint} $c \sqsubseteq d$ states that every token in the points-to set of $c$ is also in that of $d$.
-% A \emph{universally quantified constraint} $\forall t \in c\colon \Phi$ makes the constraints $\Phi$ conditional on the points-to set of $c$: they must hold for every token $t$ in $c$, so whenever a token is added to $c$ this gives rise to new constraints.
 
+\section{Reducing Unsoundness with Approximate Interpretation}
+\subsection{Dynamic Property Accesses}
+\subsection{Existing Work}
+Sound over-approximation; ignoring dynamic property accessess; determinacy; hybrid analysis
+\subsection{Approximate Interpretation}
+generating hints; what they represent; forced execution; using hints; results
+\subsection{Discussion}
+coverage; relation to other techniques; future work (in more detail); some of the questions left unanswered (see list from \url{https://phd.nat.au.dk/programmes/computer-science/dissertation-and-defence} for inspiration)
 
-
-% The analysis converts a source program, written in the core language, into a set of \emph{constraints} over finite sets of abstract values.
-
-
-
-
-
-
+\section{Demand-Driven Points-To Analysis}
+\subsection{Scalability of Exhaustive Analysis}
+\subsection{Existing Approaches}
+Heintze-Tardieu; Magic Sets; Boomerang/other sota; CFL reachability;
+\subsection{Deriving Demand-Driven Analyses}
+why it is valuable; demand and tracking; principles; results
+\subsection{Discussion}
+precision and types of failures -- bimodal analyses; relation to magic sets; future work (sacrifice precision, context sensitive principles)
+\subsection{Perspective?}
+larger picture; usefulness beyond JavaScript; maybe introduce the "larger scale future work" sections here instead; so the section on the paper contains *just* what the paper holds and this can be a broader discussion
 
 
 \begin{comment}
