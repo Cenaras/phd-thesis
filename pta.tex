@@ -38,18 +38,18 @@ In languages such as Java, dynamic property accesses are only possible through r
 \begin{figure}[t]
 \centering
 \begin{tabular}{l|l}
-Statement & Informal meaning \\ \hline
-$x\;\code{=}\;\code{\{\}}_\ell$ & Object construction \\
-$x\;\code{=}\;\lambda_\ell\,y$ & Definition of a function with parameter $y$ \\
-$\code{return}_\ell\;x$ & Return from the function labeled $\ell$ \\
-$x\;\code{=}\;y$ & Assignment \\
-$x\;\code{=}\;y\code{(}z\code{)}$ & Function call \\
-$x\;\code{=}\;y\code{.}p$ & Static property read \\
-$x\code{.}p\;\code{=}\;y$ & Static property write \\
-$x\;\code{=}\;y\code{[}z\code{]}_\ell$ & Dynamic property read \\
-$x\code{[}z\code{]}\;\code{=}\;y$ & Dynamic property write \\
+Operation & Informal meaning \\ \hline
+$\code{\{\}}_\ell$ & Object construction \\
+$x\;\code{=>}_\ell\;E$ & Function definition \\
+$\code{return}_\ell\;E$ & Return from the function labeled $\ell$ \\
+$x\;\code{=}\;E$ & Assignment \\
+$E\code{(}E'\code{)}$ & Function call \\
+$E\code{.}p$ & Static property read \\
+$E\code{.}p\;\code{=}\;E'$ & Static property write \\
+$E\code{[}E'\code{]}_\ell$ & Dynamic property read \\
+$E\code{[}E'\code{]}\;\code{=}\;E''$ & Dynamic property write \\
 \end{tabular}
-\caption{Statements of the core language and their informal meaning. Adapted from~\ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}.}
+\caption{Operations in the core language and their informal meaning. Adapted from~\ref{paper:approx}~\cite{DBLP:journals/pacmpl/LaursenXM24}.}
 \label{fig:core-language}
 \end{figure}
 
@@ -67,25 +67,25 @@ Object construction and function definition introduce abstract new values \todo{
 
 \begin{figure}[t]
 \begin{mathpar}
-\inferrule*[left=Obj]{x\;\code{=}\;\code{\{\}}_\ell}{t_\ell \in \con{x}}
+\inferrule*[left=Obj]{\code{\{\}}_\ell}{t_\ell \in \con{\code{\{\}}_\ell}}
 \and
-\inferrule*[left=Fun]{x\;\code{=}\;\lambda_\ell\,y}{t_\ell \in \con{x}}
+\inferrule*[left=Fun]{x\;\code{=>}_\ell\;E}{t_\ell \in \con{x\;\code{=>}_\ell\;E}}
 \and
-\inferrule*[left=Assign]{x\;\code{=}\;y}{\con{y} \subseteq \con{x}}
+\inferrule*[left=Assign]{x\;\code{=}\;E}{\con{E} \subseteq \con{x}}
 \\
 \inferrule*[left=Call]
-  {x\;\code{=}\;y\code{(}z\code{)} \\ w\;\code{=}\;\lambda_\ell\,a \\ t_\ell \in \con{y}}
-  {\con{z} \subseteq \con{a}}
+  {E\code{(}E'\code{)} \\ x\;\code{=>}_\ell\;E'' \\ t_\ell \in \con{E}}
+  {\con{E'} \subseteq \con{x}}
 \and
 \inferrule*[left=Return]
-  {x\;\code{=}\;y\code{(}z\code{)} \\ \code{return}_\ell\;r \\ t_\ell \in \con{y}}
-  {\con{r} \subseteq \con{x}}
+  {E\code{(}E'\code{)} \\ \code{return}_\ell\;E'' \\ t_\ell \in \con{E}}
+  {\con{E''} \subseteq \con{E\code{(}E'\code{)}}}
 \\
-\inferrule*[left=Load]{x\;\code{=}\;y\code{.}p \\ t \in \con{y}}{\con{t\code{.}p} \subseteq \con{x}}
+\inferrule*[left=Load]{E\code{.}p \\ t \in \con{E}}{\con{t\code{.}p} \subseteq \con{E\code{.}p}}
 \and
-\inferrule*[left=Store]{x\code{.}p\;\code{=}\;y \\ t \in \con{x}}{\con{y} \subseteq \con{t\code{.}p}}
+\inferrule*[left=Store]{E\code{.}p\;\code{=}\;E' \\ t \in \con{E}}{\con{E'} \subseteq \con{t\code{.}p}}
 \end{mathpar}
-\caption{Constraint rules for the statements of the core language, excluding dynamic property accesses. A statement in a premise means that the statement occurs in the program.}
+\caption{Constraint rules for the operations of the core language, excluding dynamic property accesses. An operation in a premise means that the operation occurs in the program.}
 \label{fig:constraint-rules}
 \end{figure}
 
