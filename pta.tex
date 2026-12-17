@@ -56,7 +56,14 @@ As the analysis uses allocation-site abstraction, each syntactic object construc
 For each expression $E$ the \emph{constraint variable} $\con{E}$ is the set of abstract values that $E$ may evaluate to, that is, its points-to set.
 Similarly, for each abstract value $t$ and property name $p$, the constraint variable $\con{t\code{.}p}$ is the set of abstract values that property $p$ of the objects represented by $t$ may hold. \todo{such analyses that distinguish (object, field) pairs are field-sensitive}.
 
-\todo{to perform the analysis we model the input program from the source language using a set of constraints...}
+The analysis models the program as a set of \emph{constraints} over tokens and constraint variables.
+\todo{Each contraint represents how abstract values flow in the program, and the least solution to the set of constraints gives the points to relation -- some citation to monotone theory and fixpoint computations?}
+The analysis uses three kinds of constraints, where $c$ and $d$ range over constraint variables.
+An \emph{inclusion constraint} $t \in c$ states that the abstract value $t$ must be included in the constraint variable $c$, that it $t$ is part of the points-to set of $c$. This may also be expressed as $t \in pts(c)$
+A \emph{subset constraint} $c \sqsubseteq d$ states that every token in the points-to set of $c$ is also in that of $d$.
+A \emph{universally quantified constraint} $\forall t \in c\colon \Phi$ makes the constraints $\Phi$ conditional on the points-to set of $c$: they must hold for evey 
+
+
 
 % The analysis converts a source program, written in the core language, into a set of \emph{constraints} over finite sets of abstract values.
 
