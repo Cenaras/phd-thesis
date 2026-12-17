@@ -1,7 +1,16 @@
 \chapter{Pluggable Type Checking}
 \section{Background}
-\todo{Pluggable type checkers; checking for nullness can be done like that; migration to codebases needs to do this; }
-\todo{Overall motivation for using such pluggable type checkers compared to regular pointer analysis; we can also prove null safety using that!}
+A type system defines a set of rules that programs in a language must satisfy~\cite{Pierce2002}.
+By assigning types to the exoressions of a program and checking statically that these types obey the rules, a type system rules out certain errors at compile time, that is, before the program is executed.
+Which errorrs are ruled out depends on what the type system can express.
+In Java, for example, the type system ensures that a method is only called on objects that provide it, but every reference type includes \code{null}, so the type system cannot distinguish references that may be \code{null} from those that may not.
+A dereference of \code{null} is therefore only detected at run time, as a \code{NullPointerException}.
+
+
+
+
+% \todo{Pluggable type checkers; checking for nullness can be done like that; migration to codebases needs to do this; }
+% \todo{Overall motivation for using such pluggable type checkers compared to regular pointer analysis; we can also prove null safety using that!}
 
 \section{Verifying False Positive Suppressions}
 \subsection{Existing Work}
