@@ -165,7 +165,7 @@ Approximate interpretation executes top-level code of each module and uses force
 While doing so, it records the objects and property names involved in dynamic property accesses as \emph{hints}.
 A subsequent scalable, but unsound static points-to and call graph analysis then uses these hints to model the accesses where they occur, instead of ignoring them (or treating them as accesses to any property).
 On real-world Node.js applications, this recovers many of the call edges that the static analysis would otherwise miss, with only a negligible loss of precision.
-We describe approximate interpretation in more detail in \Sref{...} and include the full paper in \Cref{chap:paper-approx}.
+We describe approximate interpretation in more detail in \Sref{sec:approx} and include the full paper in \Cref{chap:paper-approx}.
 
 \ref{paper:demand} addresses \ref{rc:demand} by presenting a set of general principles for systematically deriving Heintze--Tardieu-style demand-driven points-to analyses from exhaustive analyses described using set constraints.
 The approach requires two steps: (1) restrict the propagation of values along the edges of the exhaustive analysis to what a query needs, and (2) add rules that demand the points-to information needed to discover the edges that the analysis creates during solving.
