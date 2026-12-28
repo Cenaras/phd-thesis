@@ -104,7 +104,7 @@ The questions we may ask about such programs therefore remain unanswered, even w
 A question about one part of the program can often be answered without analyzing the entire program, which both reduces the amount of code to analyze and avoids parts where the analysis is imprecise.
 This is the central idea behind \emph{demand-driven} analyses~\cite{DBLP:conf/cc/Reps94,DBLP:conf/pldi/HeintzeT01}, which compute only the information necessary to answer an initial \emph{query}, as opposed to \emph{exhaustive} analyses that compute information for the entire program.
 Most analyses are exhaustive, however, including state-of-the-art analyses for JavaScript which model the many complicated language features with hundreds of rules~\cite{DBLP:journals/pacmpl/LaursenXM24,DBLP:conf/ecoop/ChakrabortyGSM24}.
-Rather than rebuilding a new demand-driven analysis, repeating this complicated modelling process we would like to transform the exhaustive analysis into a demand-driven variant that keeps the same soundness and precision, yet answers questions that the exhaustive analysis cannot answer on large programs.
+Rather than rebuilding a new demand-driven analysis, repeating this complicated modeling process we would like to transform the exhaustive analysis into a demand-driven variant that keeps the same soundness and precision, yet answers questions that the exhaustive analysis cannot answer on large programs.
 
 This raises the second research challenges of this thesis:
 \begin{rcstatement}
@@ -152,12 +152,12 @@ The author of this thesis has contributed substantially to the research, impleme
   \item \label{paper:demand}
     Mathias Rud Laursen and Anders M{\o}ller.
     \emph{From Exhaustive to Demand-Driven Analysis for JavaScript}.
-    Submitted to the ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI 2027).
+    In submission.
 
   \item \label{paper:fpverify}
     \todo{Authors}.
     \emph{Verifying False Positive Suppressions of Nullability Warnings}.
-    \todo{In preparation; target venue}.
+    In submission.
 \end{enumerate}
 }
 \ref{paper:approx} addresses \ref{rc:approx} by proposing \emph{approximate interpretation}, a dynamic analysis technique that is designed to infer values involved in dynamic property accesses, in particular for complex library initialization for Node.js-based JavaScript applications.
