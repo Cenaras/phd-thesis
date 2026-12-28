@@ -95,9 +95,10 @@ $E\code{.}p\;\code{=}\;E'$ & $\forall t \in \con{E}\colon \con{E'} \subseteq \co
 
 
 \section{Reducing Unsoundness with Approximate Interpretation}
+\todo{Meta communication; what are we doing here(?)}
 \label{sec:approx}
 \subsection{Dynamic Property Accesses}
-Figure \ref{fig:constraint-rules} has no constraint rule for the dynamic property access operations in the core language.
+Figure~\ref{fig:constraint-rules} has no constraint rule for the dynamic property access operations in the core language.
 Consequently, the analysis ignores any dynamic property read or write in the program: a dynamic property write adds no tokens to any property, and a dynamic property read evaluates to no token.
 As discussed briefly in \ref{rc:approx}, most practical analyses ignore such operations~\cite{DBLP:conf/icse/FeldthausSSDT13,DBLP:conf/issta/NielsenTM21,DBLP:journals/pacmpl/LaursenXM24} as opposed to modeling them soundly. 
 The choice trades soundness for precision and scalability: modeling the operations soundly makes the analysis imprecise and slow, whereas ignoring them makes it unsound.
@@ -117,11 +118,12 @@ In the example, the function $t_{\ref*{line:dpa-write}}$ from line~\ref{line:dpa
 The call on line~\ref{line:dpa-call} correctly gets an edge to it, but so does the call \code{app.listen(8080)} on line~\ref{line:dpa-listencall}, which is spurious.
 Similarly, the dynamic property read on line~\ref{line:dpa-read} evaluates to both \code{route.get} and \code{route.post}, so the call there gets a spurious edge to \code{route.post}.
 In a real program, such accesses occur in library code that is called with many objects and values, and each value written ends up in every property of each object.
-Such conflation of values involved in dynamic property accesses quickly leads to cascading imprecision~\cite{DBLP:conf/ecoop/SridharanDCST12}, and may render the analysis result useless.
+Such conflation of values involved in dynamic property accesses quickly leads to cascading imprecision~\cite{DBLP:conf/ecoop/SridharanDCST12}, and since every spurious value must be propagated, the analysis may fail to terminate within reasonable time and memory~\cite{DBLP:conf/oopsla/AndreasenM14}.
 
-Ignoring the dynamic property accesses avoids this, but at the cost of soundness. Without a rule for line~\ref{line:dpa-write}, $\con{t_{\ref*{line:dpa-app}}\code{.get}}$ remains empty, so the call on line~\ref{line:dpa-call} produces no call edge at all.
-Consequently, the method stored in \code{route.get}, and the corresponding handler, are unreachable, so a vulnerability in any of them would be reported as unreachable as well.
-\todo{Transition? "There should be something we can do about this"? Not sure if it fits here or since next is existing work...}
+Ignoring the dynamic property accesses avoids this, but at the cost of soundness.
+Without a rule for line~\ref{line:dpa-write}, $\con{t_{\ref*{line:dpa-app}}\code{.get}}$ remains empty, so the call on line~\ref{line:dpa-call} produces no call edge at all.
+Consequently, the function from line~\ref{line:dpa-write}, the method stored in \code{route.get}, and the handler are all unreachable according to the analysis, so a vulnerability in any of them would be reported as unreachable as well.
+Yet the property names involved are far from arbitrary: each call to \code{addMethod} writes, and later reads, the same property name every time the program runs.
 
 \begin{figure}[t]
 \begin{lstlisting}
@@ -146,10 +148,18 @@ app.listen(8080);/*@\label{line:dpa-listencall}@*/
 \end{figure}
 
 \subsection{Existing Work}
+One direct way to resolve dynamic property accesses is to include string values into the abstract domain, thereby tracking which strings flow into expressions that are used for computed names.
+This way a dynamic access $E\code{[}E'\code{]}$ may be treated as a static access $E\code{.}p$, when the analysis knows that $E'$ evaluates to $p$.
+Analyses that aim for soundness, such as TAJS~\cite{DBLP:conf/sas/JensenMT09} and JSAI~\cite{DBLP:conf/sigsoft/KashyapDKWGSWH14} do exactly this by extending the abstract domain to track which strings an expression may evaluate to.  \todo{fit in static determinacy for jquery paper; but since approx isnt ctx sensitive as well, the argument shouldnt be that the motivating example is ctx insensitive...}
+
+
+\todo{more related work/other analyses, we don't really need the results in detail we just need to argue that they dont scale.}
+\todo{\cite{DBLP:conf/oopsla/AndreasenM14} uses path context sens + constant propagation as well}
+
+\todo{
 Start with attempts at over-approximating the string values; that is a good segway?
 Sound over-approximation; ignoring dynamic property accessess; determinacy; hybrid analysis
-
-existing work on approximating strings goes here as well.
+}
 
 \subsection{Approximate Interpretation}
 generating hints; what they represent; forced execution; using hints; results
