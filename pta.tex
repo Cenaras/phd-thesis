@@ -159,7 +159,7 @@ Analyses that aim for soundness, such as TAJS~\cite{DBLP:conf/sas/JensenMT09} an
 \todo{
 Start with attempts at over-approximating the string values; that is a good segway?
 Sound over-approximation; ignoring dynamic property accessess; determinacy; hybrid analysis
-}
+} ff
 
 \subsection{Approximate Interpretation}
 generating hints; what they represent; forced execution; using hints; results
@@ -168,6 +168,18 @@ coverage; relation to other techniques; future work (in more detail); some of th
 
 \section{Demand-Driven Points-To Analysis}
 \subsection{Scalability of Exhaustive Analysis}
+An exhaustive analysis computes the points-to set of every constraint variable in the program. \todo{I dont like the wording "regardless of which are needed to answer the question": in an exhaustive analysis the question is: What is the entire callgraph?. Either drop this or rephrase it into; sometimes we can avoid this with specific questions, e.g., if we know beforehand what the vulnerable methods are. But maybe that also follows better later on}
+The amount of computation needed to analyse a program partly depends on the precision of the analysis, since every spurious token that enters a points-to set may be propagated onwards like any other.
+No single precision configuration suits every program: precision that keeps one program cheap to analyze can be insufficient for another, where spurious tokens accumultae and the analysis exhausts its resources.
+In practice flow- and context-insensitive analysis for JavaScript therefore completes within minues on most programs, but fails to complete at all on others: in the evaluation of \ref{paper:approx}, the analysis could not finish within 30\,GB of memory on 68 of 209 projects, while each of the remaining ones took less than 10 minutes~\cite{DBLP:journals/pacmpl/LaursenXM24}, and similar failure rates are reported elsewhere~\cite{DBLP:journals/pacmse/XuM26}.
+
+
+One response is to adapt the precision of the analysis to the program, either \todo{by changing the configuration before the analysis} or during the analysis~\cite{DBLP:conf/pldi/SmaragdakisKB14,DBLP:journals/pacmse/XuM26,Tan2017Mahjong}
+Changing the precision, however, also changes the results, also on programs where the analysis already performs well, and its effect on the performance is hard to predict, as discussed in \ref{rc:demand}.
+When an analysis already strikes a good balance, \todo{we may want to keep this. One insight is that we can change how much we are analyzing if we know which types of questions clients of our analysis may use -- for instance if we know which methods are vulnerable already, checking reachabliltiy to those methods only is sufficient for a client to report safe/unsafe and we may be able to analyze less of the prgram this way}.
+
+This is the idea of \emph{demand-driven} analysis~\cite{DBLP:conf/cc/Reps94,DBLP:conf/pldi/HeintzeT01}: rather than computing all points-to sets, the analysis computes only those needed to answer a given \emph{query}.
+\todo{...}
 \subsection{Existing Approaches}
 Heintze-Tardieu; Magic Sets; Boomerang/other sota; CFL reachability;
 \subsection{Deriving Demand-Driven Analyses}
