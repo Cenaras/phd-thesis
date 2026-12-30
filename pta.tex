@@ -169,17 +169,17 @@ coverage; relation to other techniques; future work (in more detail); some of th
 \section{Demand-Driven Points-To Analysis}
 \subsection{Scalability of Exhaustive Analysis}
 An exhaustive analysis computes the points-to set of every constraint variable in the program, and how much work this takes varies greatly between programs.
-The amount of computation needed to analyse a program partly depends on the precision of the analysis, since every spurious token that enters a points-to set may be propagated onwards like any other.
+The amount of computation needed to analyse a program depends not only on the size of the program, but also on the precision of the analysis, since every spurious token that enters a points-to set may be propagated onwards like any other.
 No single precision configuration suits every program: precision that keeps one program cheap to analyze can be insufficient for another, where spurious tokens accumulate and the analysis exhausts its resources.
-In practice, flow- and context-insensitive analysis for JavaScript completes within minutes on most programs, but fails to complete at all on others: in the evaluation of \ref{paper:approx}, the analysis could not finish within 30\,GB of memory on 68 of 209 projects, while each of the remaining ones took less than 10 minutes~\cite{DBLP:journals/pacmpl/LaursenXM24}, and similar failure rates are reported elsewhere~\cite{DBLP:journals/pacmse/XuM26}.
+In practice, flow- and context-insensitive analysis for JavaScript completes within minutes on most programs, but fails to complete at all on others: in the evaluation of \ref{paper:approx}, the analysis could not finish within 30\,GB of memory on 68 of 209 projects, while each of the remaining ones took less than 10 minutes~\cite{DBLP:journals/pacmpl/LaursenXM24}, and similar observations are reported elsewhere~\cite{DBLP:journals/pacmse/XuM26}.
 
 One response is to adapt the precision of the analysis to the program, either before the analysis, using a cheap pre-analysis to decide where precision is needed, or during the analysis~\cite{DBLP:conf/pldi/SmaragdakisKB14,DBLP:journals/pacmse/XuM26,Tan2017Mahjong}.
 Changing the precision, however, also changes the results, also on programs where the analysis already performs well, and its effect on the performance is hard to predict, as discussed in \ref{rc:demand}.
 When an analysis already strikes a good balance on most programs, we would rather keep its precision as is and instead reduce how much of the program it analyzes.
 
-This is possible because clients rarely need the entire call graph. For example, if the vulnerable functions in a program's dependencies are known in advance, a client only needs to know whether the application may reach them: which calls may invoke a vulnerable function, which calls may invoke the functions containing those calls, and so on.
-
+This is possible because many clients do not need the entier call graph. For example, if the vulnerable functions in a program's dependencies are known in advance, a client only needs to know whether the application may reach them: which calls may invoke a vulnerable function, which calls may invoke the functions containing those calls, and so on.
 This is the idea of \emph{demand-driven} analysis~\cite{DBLP:conf/cc/Reps94,DBLP:conf/pldi/HeintzeT01}: rather than computing all points-to sets, the analysis computes only those needed to answer a given \emph{query}.
+
 \todo{...}
 \subsection{Existing Approaches}
 Heintze-Tardieu; Magic Sets; Boomerang/other sota; CFL reachability;
